@@ -22,3 +22,4 @@ Some evidence cites `CLAUDE.md` gotchas or `.ai/` notes. Those files are local a
 - [0014](0014-vendor-react-script-src-self.md) - Serve React from this origin and restrict scripts to 'self' - accepted - 2026-09-02
 - [0015](0015-self-host-fonts-no-third-party-origins.md) - Self-host JetBrains Mono so the site loads nothing from third-party origins - accepted - 2026-10-30
 - [0016](0016-main-is-the-only-branch.md) - Work directly on main; close the dev branch - accepted - 2026-11-08
+- [0017](0017-host-domain-email-on-google-workspace.md) - Host ali@pakfro.dev on Google Workspace, keeping DNS at Porkbun - accepted - 2026-12-13
