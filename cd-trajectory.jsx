@@ -23,7 +23,7 @@ const TRAJ_ROLES = [
     title: 'Software Engineering Specialist / Security Specialist — SSO Team',
     sum: 'End-to-end SDLC ownership of 14 mission-critical SSO APIs serving 80,000+ employees, contractors, and B2B customers across GE Corporate, GE Vernova, and GE Aerospace — through the GE/Accenture transition.',
     bullets: [
-      ['Architected and delivered ', '14 SSO APIs in 11 months', ', modernizing 15+ year legacy Java systems through simultaneous identity-provider, database, and codebase migrations.'],
+      ['Part of the team that architected and delivered ', '14 SSO APIs in 11 months', ', modernizing 15+ year legacy Java systems through simultaneous identity-provider, database, and codebase migrations.'],
       ['Held ', '99% uptime', ' since production deployment, serving 80,000+ users across three business units during GE\'s historic corporate restructuring.'],
       ['Ran the entire enterprise SSO infrastructure ', 'solo for 10 months', ' as the sole remaining developer through the transition — no service interruption — while running daily standups, sprint reviews, and quarterly retrospectives.'],
       ['Cut API latency from ', 'seconds to milliseconds', ' with GraphQL for large dataset queries and directory operations.'],
