@@ -17,7 +17,7 @@ const PROJECT_CHANNELS = [
   },
   {
     id: 'CH-02', of: '· tool · audio', title: 'Gain of Thrones',
-    body: 'Remasters music you already own, with an AI agent as the engineer and you as the ears. Demucs splits each track into drums, bass, vocals and "other"; each stem gets small, bounded EQ and level moves, the split residual goes back in, and a custom look-ahead true-peak limiter finishes it without clipping. Every render is measured before you hear it, and every comparison is a blind, level-matched A/B, so a version can\'t win by being louder. v0.1: one EP remastered so far, tested on macOS.',
+    body: 'Remasters music you already own, with an AI agent as the engineer and you as the ears. Demucs splits each track into drums, bass, vocals and "other"; each stem gets small, bounded EQ and level moves, the split residual goes back in, and a custom look-ahead true-peak limiter finishes it without clipping. Every render is measured before you hear it, and every comparison is a level-matched A/B that starts blind, so a version can\'t win by being louder. v0.1: one EP and one album remastered so far, tested on macOS (Apple Silicon).',
     stack: ['python 3.11 · uv', 'demucs · pytorch', 'pedalboard · pyloudnorm · ffmpeg'],
     badge: 'ACTIVE',
     repo: 'https://github.com/alitahir6001/gain-of-thrones',
