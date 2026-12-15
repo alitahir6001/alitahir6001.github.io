@@ -38,7 +38,7 @@ cd-app.jsx          shell: hash router + the gated Tweaks panel
 cd-<page>.jsx       one file per page, each assigning its component to window.*
 build/              compiled output, committed
 build.mjs           esbuild config — per-file, deliberately NOT bundled
-docs/               project write-ups referenced by the site
+docs/               decision records (adr/) and project history; public, not linked from the pages
 ```
 
 Each source file publishes its component on `window` rather than exporting a module, so
