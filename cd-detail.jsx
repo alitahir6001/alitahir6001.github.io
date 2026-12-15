@@ -179,11 +179,11 @@ function Detail({ theme }) {
           <p><strong>Re-architected from scratch.</strong> Behavioral design + system architecture for a deterministic multi-agent engine — onboarding, professor, and career-coach agents under strict schema contracts.</p>
         </div>
         <div className="entry" data-reveal>
-          <div className="date">2025.07<span className="rev">v0.3–0.4</span></div>
+          <div className="date">2025.07<span className="rev">v0.03–0.04</span></div>
           <p><strong>MVP + demo.</strong> The syllabus generator went hosted — Python · FastAPI · Gemini on Railway — through an MVP and a TechCrunch-ready demo build.</p>
         </div>
         <div className="entry" data-reveal>
-          <div className="date">2025.03<span className="rev">v0.1</span></div>
+          <div className="date">2025.03<span className="rev">v0.01</span></div>
           <p><strong>First prototype.</strong> The original idea: an LLM-driven Q&amp;A that drafted a learning syllabus from a few inputs.</p>
         </div>
       </div>
