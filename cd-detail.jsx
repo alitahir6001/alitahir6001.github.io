@@ -150,7 +150,7 @@ function Detail({ theme }) {
         <div className="row"><span className="k">Tests</span><span className="v">node:test · smoke scripts</span></div>
         <div className="row"><span className="k">Prod guards</span><span className="v">Locked CORS · token-gated engine · server-side admin · invite-only login</span></div>
         <div className="row"><span className="k">Host</span><span className="v">Railway <span className="a">· live 2026.11 · manual deploys</span></span></div>
-        <div className="row"><span className="k">Crew</span><span className="v">Solo build</span></div>
+        <div className="row"><span className="k">Crew</span><span className="v">Solo, with AI coding agents: I direct and review</span></div>
       </div>
 
       {/* Build log */}
