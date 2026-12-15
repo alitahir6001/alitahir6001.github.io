@@ -25,7 +25,7 @@ const PROJECT_CHANNELS = [
   },
   {
     id: 'CH-03', of: '· tool · agent harness', title: 'The Advisor',
-    body: 'A Claude Code plugin that routes architectural and hard-to-reverse decisions to a stronger model for a second opinion, while a cheap workhorse model carries the everyday load. Model-agnostic: Claude, Gemini, GPT, or a local model, over a vendor CLI, an API key, or a local endpoint. Python standard library only, no install step, and every consult is logged verbatim as JSON so the escalation is auditable.',
+    body: 'A Claude Code plugin that lets a cheap workhorse model get a second opinion from a stronger one, on request, for architectural and hard-to-reverse decisions. Model-agnostic: Claude, Gemini, GPT, or a local model, over a vendor CLI, an API key, or a local endpoint. Python standard library only, and every consult is logged verbatim as JSON so the escalation is auditable.',
     stack: ['python · mcp · stdio json-rpc', 'claude code plugin', 'anthropic · gemini · openai'],
     badge: 'SHIPPED',
     repo: 'https://github.com/alitahir6001/the-advisor',
