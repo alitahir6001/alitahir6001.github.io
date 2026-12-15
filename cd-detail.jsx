@@ -41,7 +41,7 @@ function Detail({ theme }) {
         <p className="stmt" data-reveal>
           An adaptive learning platform for motivated autodidacts who want to change careers — a
           problem informed by 15 years of my own service-industry work. V2 is a full rebuild,
-          now <strong>live as a trial pilot</strong>. One of its five adaptation rules is wired in so
+          now <strong>live as an invite-only pilot</strong>, with me as the first user. One of its five adaptation rules is wired in so
           far: a shorter session when you come back after missed days.
         </p>
       </section>
@@ -160,7 +160,7 @@ function Detail({ theme }) {
       <div className="cd-log">
         <div className="entry" data-reveal>
           <div className="date">2026.11<span className="rev">v2 · pilot</span></div>
-          <p><strong>Deployed as a trial pilot.</strong> Railway runs the Postgres, backend, and frontend services on a custom subdomain, with login codes emailed from a verified domain. Deploys are manual, so a push never touches the live app, and the database has no public port. Then came memory and follow-up: a per-learner student file, a professor that reads it, a shorter comeback session set by the engine's missed-session rule, and daily email reminders.</p>
+          <p><strong>Deployed as an invite-only pilot.</strong> Railway runs the Postgres, backend, and frontend services on a custom subdomain, with login codes emailed from a verified domain. Deploys are manual, so a push never touches the live app, and the database has no public port. Then came memory and follow-up: a per-learner student file, a professor that reads it, a shorter comeback session set by the engine's missed-session rule, and daily email reminders.</p>
         </div>
         <div className="entry" data-reveal>
           <div className="date">2026.06<span className="rev">v2 · hardening</span></div>
