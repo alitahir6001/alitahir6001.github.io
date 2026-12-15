@@ -167,7 +167,7 @@ function Trajectory() {
         <span className="a">§ 04</span><span className="ln"></span><span className="end">education · certifications · community</span>
       </div>
       <div className="cd-params" data-reveal>
-        <div className="row"><span className="k">B.S. Experimental Psychology · University of Texas at San Antonio</span><span className="v">2018</span></div>
+        <div className="row"><span className="k">Experimental Psychology · University of Texas at San Antonio</span><span className="v">2018</span></div>
         <div className="row"><span className="k">Full-Stack Development Bootcamp · Coding Dojo</span><span className="v">2021</span></div>
         <div className="row"><span className="k">AWS Machine Learning Engineer</span><span className="v a">in progress</span></div>
         <div className="row"><span className="k">SAFe® Scrum Master</span><span className="v">2023</span></div>
