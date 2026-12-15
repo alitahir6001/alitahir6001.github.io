@@ -64,7 +64,7 @@ const TRAJ_ROLES = [
   {
     when: '2015 — 2020', co: 'HerbNCurry', meta: 'Owner / Operator',
     title: 'Owner / Operator — solo catering business',
-    sum: 'The business that paid for the rest of this page. Built and ran solo, concurrent with the undergraduate degree, both lab positions, and the thesis above — labs and coursework by day, kitchens and events by night.',
+    sum: 'The business that paid for the rest of this page. Built and ran solo, concurrent with the undergraduate degree, the Hermann Lab work-study, and the thesis above — labs and coursework by day, kitchens and events by night.',
     bullets: [
       ['Grew from startup to ', '155 events a year', ' at peak — ', '$64,800', ' in the best year (2019) — through client acquisition and operational discipline.'],
       ['Owned end-to-end operations: clients, menus, logistics, inventory, and on-site cooking. ', '80%+ repeat business', '.'],
