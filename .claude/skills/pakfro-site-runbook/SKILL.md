@@ -137,8 +137,7 @@ bar is:
 5. **For content changes, the evidence is a source, not a screenshot.** A claim is
    validated when it traces to the résumé, a real repo read via `gh`, `docs/`, or Ali
    directly — see the sourcing table in `console-dossier-content-reference`. "It reads
-   well" is not validation; the site's founding defect was fabricated content that also
-   read well.
+   well" is not validation: unsourced copy can read well and still be wrong.
 6. **Never judge a factual claim by eye, and never let a claim ship "pending
    confirmation."** If it isn't sourced, it doesn't ship. If Ali must confirm it, park
    it in `.ai/handoff.md` under Open Threads rather than publishing it.

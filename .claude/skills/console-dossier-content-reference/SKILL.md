@@ -109,7 +109,7 @@ characters because emphasis isn't parsed. Adding markdown support is an open ite
 
 ## The sourcing bar — how a claim becomes publishable
 
-The site's founding failure was fabricated content. Before any factual claim ships:
+Every factual claim needs a source before it ships:
 
 | Claim type | Acceptable source |
 |---|---|
