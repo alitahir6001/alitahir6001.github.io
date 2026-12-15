@@ -40,15 +40,7 @@ const PROJECT_CHANNELS = [
     art: null,
   },
   {
-    id: 'CH-05', of: '· tool · team knowledge', title: 'Worklore',
-    body: 'Drop meeting transcripts in, then ask across all of them: what was decided, who committed to what, why a system works the way it does. Every answer cites the exact speaker turn it came from, and meeting knowledge links to objects in a database-audit knowledge base. A coding agent is the interface: no server, no API key, no UI. A v1 proof of concept built on synthetic transcripts; the real-data trial hasn\'t run yet.',
-    stack: ['python · sqlite fts5', 'python-docx · lore cli', 'claude code · codex skills'],
-    badge: 'ACTIVE',
-    repo: 'https://github.com/alitahir6001/worklore',
-    art: null,
-  },
-  {
-    id: 'CH-06', of: '· tool · observability', title: 'Code Visualizer',
+    id: 'CH-05', of: '· tool · observability', title: 'Code Visualizer',
     body: 'Watch requests move through a system in real time, to understand its architecture. Fed by OpenTelemetry: a graph view where each request animates along the edges it travelled (red when it failed, slower and larger when it took longer), and a waterfall view per trace. Attaches to a Node backend with no code changes. Local only; nothing is persisted, sampled, or alerted on.',
     stack: ['typescript · react · vite', 'opentelemetry · otlp/http', 'xyflow · dagre'],
     badge: 'ACTIVE',
@@ -56,7 +48,7 @@ const PROJECT_CHANNELS = [
     art: null,
   },
   {
-    id: 'CH-07', of: '· hardware · revival', title: 'ZuneHD Artist Metadata Updater',
+    id: 'CH-06', of: '· hardware · revival', title: 'ZuneHD Artist Metadata Updater',
     body: 'Built to restore artist biographies and background images on ZuneHD hardware after Microsoft retired the Zune.net backend. Resolves artists against MusicBrainz, writes MBIDs into ID3 tags, and delivers the data over the device\'s encrypted USB MTP stack (PPP/TCP/HTTP tunnelled over MTP). The tagging step works on macOS; the on-device path is not yet verified on real hardware.',
     stack: ['.net 8 · c# · p/invoke', 'macos iokit · win winusb · linux libusb', 'musicbrainz'],
     badge: 'ACTIVE',
@@ -64,7 +56,7 @@ const PROJECT_CHANNELS = [
     art: 'images/zune-hd-logo.svg',
   },
   {
-    id: 'CH-08', of: '· archive · tinkering', title: 'Hardware & IoT',
+    id: 'CH-07', of: '· archive · tinkering', title: 'Hardware & IoT',
     body: 'Arduino nodebots, a Raspberry Pi gaming console, and Flipper Zero hardware security.',
     stack: ['arduino · johnny-five', 'raspberry pi', 'flipper zero'],
     badge: 'ARCHIVE',
