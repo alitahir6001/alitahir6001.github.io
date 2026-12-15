@@ -21,7 +21,7 @@ const TRAJ_ROLES = [
   {
     when: '2021 — 2025', co: 'General Electric → Accenture', meta: 'SWE Specialist · SSO Team',
     title: 'Software Engineering Specialist / Security Specialist — SSO Team',
-    sum: 'End-to-end SDLC ownership of 14 mission-critical SSO APIs serving 80,000+ employees, contractors, and B2B customers across GE Corporate, GE Vernova, and GE Aerospace — through the GE/Accenture transition.',
+    sum: 'Software engineer on the team that owned 14 SSO APIs critical to company-wide Identity Management, end to end across the SDLC, serving 80,000+ employees, contractors, and B2B customers across GE Aerospace, GE Vernova, and GE Healthcare through the GE/Accenture transition.',
     bullets: [
       ['Part of the team that architected and delivered ', '14 SSO APIs in 11 months', ', modernizing 15+ year legacy Java systems through simultaneous identity-provider, database, and codebase migrations.'],
       ['Held ', '99% uptime', ' since production deployment, serving 80,000+ users across three business units during GE\'s historic corporate restructuring.'],
