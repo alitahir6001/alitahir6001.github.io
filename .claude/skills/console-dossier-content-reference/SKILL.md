@@ -114,7 +114,7 @@ The site's founding failure was fabricated content. Before any factual claim shi
 | Claim type | Acceptable source |
 |---|---|
 | Job title, dates, employer, role bullets | `docs/ali-tahir-resume.pdf` (and the `2026_resume.html` it was generated from). If résumé and repo disagree, **ask Ali which is public** — this already happened with PP's v1 date (résumé says 2024, first commit is 2025-03). |
-| A project's stack, behavior, or status | The actual repo, read via `gh`. Pocket Professor lives in **other repos** (`pock_prof_playground` = current; also `pocket_professor`, `pocket_professor_POC`). Never infer a stack from the site's own older copy — that is how the Python/FastAPI error survived. |
+| A project's stack, behavior, or status | The actual repo, read via `gh`. Pocket Professor lives in **other repos** (`pock_prof_playground` = current; also `pocket_professor`). Never infer a stack from the site's own older copy — that is how the Python/FastAPI error survived. |
 | Pocket Professor version history | `docs/pocket-professor-version-history.md` (v0.1 2025-03 → v0.5 → V2 pivot 2026-02 → pilot). |
 | Metrics and numbers (`90%`, `80,000+`, `560+ branches`, `14 APIs`) | Ali confirmed, or the résumé. Never estimate, never round up, never invent. |
 | **Current PP behavior** | ⛔ Nothing is acceptable yet — the card + detail are PARKED until Ali runs the v2 pilot. Don't write it from assumptions. |
