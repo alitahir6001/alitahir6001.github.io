@@ -16,7 +16,7 @@ Delivered as `<meta>` tags in `index.html` (see the constraint below):
   `connect-src 'self'`, `upgrade-insecure-requests`.
 - **`Referrer-Policy: strict-origin-when-cross-origin`**.
 - **`Permissions-Policy`** — geolocation, microphone, and camera denied.
-- **`rel="noopener noreferrer"`** on every external link that opens in a new tab (8 of 8).
+- **`rel="noopener noreferrer"`** on every external link that opens in a new tab (10 of 10).
 - **No third-party scripts.** React 18.3.1 is vendored in `vendor/` and served from this origin,
   so `script-src` is `'self'` with no CDN exception. Verified byte-identical across two
   independent registries before it was committed.
