@@ -1,6 +1,6 @@
 ---
 name: pakfro-site-research-frontier
-description: Open problems where pakfro.dev could advance past its current state — discoverability/SEO for a hash-routed static SPA, click analytics without a backend or trackers, eliminating the unpkg CDN dependency, markdown rendering with no bundler, a live Pocket Professor demo from a static host, and when a Vite migration is actually justified. Use when planning what to build next, evaluating a feature idea, or asking "what's missing / what should I work on".
+description: Open problems where pakfro.dev could advance past its current state — discoverability/SEO for a hash-routed static SPA, click analytics without a backend or trackers, markdown rendering with no bundler, a live Pocket Professor demo from a static host, and when a Vite migration is actually justified. Use when planning what to build next, evaluating a feature idea, or asking "what's missing / what should I work on".
 ---
 
 # pakfro-site research frontier
@@ -16,31 +16,26 @@ Ranked by leverage on the site's actual purpose: getting Ali hired.
 
 ---
 
-## F1 — The site is invisible to search engines (highest leverage, most concrete)
+## F1 — Search engines can index only one page (highest leverage, most concrete)
 
 **Why the current approach falls short.** Every route is a hash fragment
-(`#/trajectory`, `#/field-notes/old-is-gold`). Crawlers do not index hash fragments as
-separate URLs, which `sitemap.xml` openly concedes by listing only the root. On top of
-that, the `dev` `index.html` contains exactly two meta tags — `charset` and `viewport`
-(verified 2026-07-06). **No description, no Open Graph, no Twitter card, no structured
-data.** So a recruiter googling "Ali Tahir engineer" finds nothing rankable, and a link
-shared on LinkedIn or Slack unfurls as a bare URL with no title card. Worse: the `main`
-splash *does* carry a CSP, referrer policy, permissions policy, and a description — so
-**launching `dev` as-is would strip security headers the live site currently has.**
+(`#/trajectory`, `#/pocket-professor`). Crawlers do not index hash fragments as
+separate URLs, which `sitemap.xml` openly concedes by listing only the root, so the whole
+site is one indexable page. The page-level half is done: `index.html` carries a
+description, canonical, Open Graph, Twitter card, and the security policies (ADR-0009).
+It still has **no structured data** (no JSON-LD, verified 2026-12-22).
 
 **The asset.** All content is already structured data in plain arrays (`TRAJ_ROLES`,
 `PROJECT_CHANNELS`, `FIELD_NOTES`) and the build is a script you control (`build.mjs`),
 so generating static artifacts from that content is a small step, not a rewrite.
 
 **First three steps.**
-1. Add the missing `<meta>` block to `index.html` — description, Open Graph
-   (`og:title`/`og:description`/`og:image`/`og:url`), `twitter:card` — plus the CSP,
-   referrer, and permissions policies carried over from `main`'s splash so launch is
-   not a regression. Needs one social share image in `images/`.
+1. ✅ Done: the `<meta>` block (description, Open Graph, `twitter:card`, CSP, referrer,
+   permissions) and the share image (`images/og.png`).
 2. Add a JSON-LD `Person` block (name, job title, `sameAs` → GitHub/LinkedIn) to
    `index.html` — the highest-value structured data for a personal portfolio.
 3. Prototype prerendering in `build.mjs`: emit one real static HTML file per route
-   (`/projects/index.html`, `/field-notes/old-is-gold/index.html`) containing the page's
+   (`/projects/index.html`, `/trajectory/index.html`) containing the page's
    text and a redirect/hydration into the hash app. This is the step that turns hash
    routes into indexable URLs without adopting a router or Pages rewrites.
 
@@ -60,7 +55,7 @@ signal about which projects or posts anyone actually reads. Ali's own backlog en
 proposes a "linktree" page driven by `links.json` with click-through tracking. But the
 site is a zero-backend static host: there is nothing to receive an event. The naive fix
 (Google Analytics) contradicts the site's whole posture — no cookie banner exists, the
-splash CSP is deliberately strict, and Ali's writing is explicitly anti-surveillance
+CSP is deliberately strict, and Ali's writing is explicitly anti-surveillance
 ("I never needed an internet connection, let alone a paid subscription").
 
 **The asset.** A CSP-strict, dependency-light site and a hash router that already emits
@@ -78,7 +73,7 @@ a `hashchange` event on every navigation — a natural, free instrumentation poi
    analytics as a separable second commit — so the page ships even if the analytics
    question stalls.
 
-**You have a result when:** navigating `#/` → `#/projects` → `#/field-notes/old-is-gold`
+**You have a result when:** navigating `#/` → `#/projects` → `#/trajectory`
 in one session produces three distinct route events in the dashboard, with no cookie set
 (verifiable in devtools → Application → Cookies).
 
@@ -108,8 +103,8 @@ requests on a full load, latin subset served from `vendor/fonts/`, no CSP errors
 
 **Why the current approach falls short.** `FIELD_NOTES[].body` is an array of plain
 strings, each rendered as one `<p>`. There is no emphasis, no links, no images, no
-headings — the published "Old is Gold" post contains literal `* *` characters where
-emphasis was intended. Meanwhile Ali has a pending task to add period-tech images
+headings — the "Old is Gold" post contains literal `* *` characters where emphasis was
+intended. (Field Notes is hidden for now, ADR-0012.) Meanwhile Ali has a pending task to add period-tech images
 (Winamp, Zune, ZSNES…) inline, which the current shape simply cannot express. Adding a
 markdown library is blocked by the no-bundler rule: there are no imports, only globals.
 
@@ -136,20 +131,19 @@ the exact third-party-script risk F3 exists to remove, for a nine-paragraph blog
 
 ## F5 — A live Pocket Professor demo from a static host
 
-**Why the current approach falls short.** PP is the flagship, but the site can only
-describe it — the demo button was removed as dead, and the FIG.01 screenshot is still
-pending. A hiring portfolio's strongest asset is something a reader can *use*. But PP v2
-is a Node/Fastify/Postgres app in a different repo; a static site cannot host it, and
-calling an LLM API from client-side JavaScript would expose a key.
+**Why the current approach falls short.** PP v2 is live at `learn.pakfro.dev`, but as an
+invite-only pilot, so a reader without an invite gets only the site's description and one
+dashboard screenshot (FIG.01). A hiring portfolio's strongest asset is something a reader
+can *use*. PP is a Node/Fastify/Postgres app in a different repo; a static site cannot
+host it, and calling an LLM API from client-side JavaScript would expose a key.
 
-**The asset.** PP's engine is deterministic and multi-agent with strict schema contracts
-(per `TRAJ_ROLES`), and v1 already ran on Railway — so a hosted surface is proven
-possible.
+**The asset.** PP v2 already runs hosted (Railway), and every agent response is
+schema-validated, so real output has a known shape a static page can render.
 
-**First three steps.** ⛔ **Blocked** — PP content is PARKED until Ali runs the v2 pilot
-(see `pakfro-site-change-control`). Do not start here. When it unblocks:
-1. Capture the real FIG.01 screenshot and reconcile PP's four descriptions (home, card,
-   detail, trajectory) — see `console-dossier-content-reference`.
+**First three steps.** PP content is no longer parked, but outcome claims stay blocked ⛔
+until PP's n=3 test has a result (see `console-dossier-content-reference`).
+1. ✅ Done: FIG.01 is a live-pilot screenshot, and PP's descriptions were checked in the
+   2026-12-14 accuracy audit.
 2. Ship a *recorded* artifact before a live one: a scripted walkthrough or a canned
    sample plan rendered from static JSON. Zero infrastructure, zero key exposure, most of
    the persuasive value.
@@ -184,15 +178,15 @@ that currently ships fine.
 
 ## Provenance and maintenance
 
-Authored 2026-07-06 against `dev` @ `156e4d9`. Verified for this file: `index.html` on
-`dev` contains only `charset` and `viewport` meta tags (zero description/OG/Twitter/JSON-LD),
-while `main`'s splash carries CSP + referrer + permissions + robots + description; React
+Authored 2026-07-06; F1 and F5 re-checked 2026-12-22 against `main` @ `c09ca05`. Verified for
+this file: `index.html` carries description, canonical, OG, Twitter, robots, CSP, referrer and
+permissions tags, and no JSON-LD; React
 18.3.1 was vendored into `vendor/` on 2026-09-02 (was unpkg, no `integrity`); `sitemap.xml` lists
 the root URL only; `FIELD_NOTES` bodies are plain strings. The linktree/analytics idea is
 Ali's own, from `.ai/backlog.md`.
 
 ```bash
-grep -oE "<meta[^>]*>" index.html && git show main:index.html | grep -oE "<meta[^>]*>"
+grep -oE "<meta[^>]*>" index.html; grep -c "ld+json" index.html
 ```
 
 ```bash
