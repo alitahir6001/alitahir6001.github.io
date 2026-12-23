@@ -8,8 +8,8 @@ description: How to write and source content for the pakfro.dev Console Dossier 
 The domain here is not React. It is **an honest hiring portfolio dressed as a retro
 console dossier**. This skill covers where content lives, its exact shapes, the house
 voice, and the sourcing bar. Everything here assumes you have read
-`pakfro-site-change-control` — the honesty rule and the Pocket Professor park are gates,
-not suggestions.
+`pakfro-site-change-control` — the honesty rule and the Pocket Professor claims gate are
+gates, not suggestions.
 
 **Not this skill?** Build commands and debugging → `pakfro-site-runbook`. Load order,
 globals, routing internals → `pakfro-site-architecture-contract`.
@@ -20,10 +20,9 @@ globals, routing internals → `pakfro-site-architecture-contract`.
 |---|---|
 | **Console Dossier** | The site's design language: a dimly-lit lounge readout / declassified file. Monospace (JetBrains Mono), uppercase micro-labels, section bands (`§ 01`), station names in the status bar, `▶` and `→` glyphs. |
 | **OXBLOOD** | The single locked palette, defined in `cd-theme.jsx` as `OXBLOOD.vars` (CSS custom properties like `--paper`, `--accent-ink`, `--rule`). There is no theme switcher. |
-| **Channel** | A project card. Numbered `CH-01`…`CH-04` on `#/projects`. |
-| **Field Note** | A blog post. `#/field-notes`, with an in-app reader at `#/field-notes/<slug>`. |
-| **Station** | The label in the status bar identifying the current page (`GROUND STATION`, `SERVICE RECORD`, `TRANSMISSION LOG`, `AREA OF INTEREST`). |
-| **AOI** | "Area of Interest" — the hiring page (`#/hire`). |
+| **Channel** | A project card on `#/projects`, numbered from `CH-01`. The home page numbers its page rows the same way. |
+| **Field Note** | A blog post. `#/field-notes`, with an in-app reader at `#/field-notes/<slug>`. Hidden while `SHOW_FIELD_NOTES` is false (`cd-theme.jsx`, ADR-0012). |
+| **Station** | The label in the status bar identifying the current page (`GROUND STATION`, `CHANNEL DIRECTORY`, `SERVICE RECORD`, `OPEN CHANNEL`). |
 | **Tweaks panel** | A local-only design tool (spacing / glow / rule weight). Hidden on the live site. Not content. |
 
 ## Where every page's content lives
@@ -33,41 +32,43 @@ component that renders it.**
 
 | Route | File | Content shape |
 |---|---|---|
-| `#/` | `cd-home.jsx` | Inline JSX prose. Hero statement, PP flagship blurb, section cards. |
+| `#/` | `cd-home.jsx` | `HOME_CHANNELS` array (one row per page) + an inline JSX greeting |
 | `#/projects` | `cd-projects.jsx` | `PROJECT_CHANNELS` array |
 | `#/field-notes`, `#/field-notes/<slug>` | `cd-fieldnotes.jsx` | `FIELD_NOTES` array |
 | `#/trajectory` | `cd-trajectory.jsx` | `TRAJ_ROLES` + `TRAJ_SKILLS` arrays |
-| `#/pocket-professor` | `cd-detail.jsx` | Inline JSX. **PARKED — see change control.** |
+| `#/pocket-professor` | `cd-detail.jsx` | Inline JSX. Live copy; PP claims have their own row in the sourcing table below. |
 | `#/about` | `cd-about.jsx` | Inline JSX + two `images/` figures |
 | `#/hire` | `cd-hire.jsx` | Inline JSX prose |
 | Nav labels | `cd-theme.jsx` → `CD_NAV` | `{ key, label, href }` |
 
-## Data-array shapes (verified 2026-07-06)
+## Data-array shapes (verified 2026-12-22)
 
 ### `PROJECT_CHANNELS` — `cd-projects.jsx`
 
 ```js
 {
-  id: 'CH-02', of: '· tool · job hunt', title: 'job-apply',
-  body: 'One or two sentences. Concrete about what it does.',
-  stack: ['node · js · sqlite', 'playwright', 'llm api'],  // rendered ' · '-joined
-  badge: 'ACTIVE',            // ACTIVE | SHIPPED | PRE-PILOT | ARCHIVE
+  id: 'CH-01', of: '· learning platform · pilot', title: 'Pocket Professor',
+  body: 'A few sentences. Concrete about what it does.',
+  stack: ['node · fastify · ts', 'react · vite · tailwind'],  // rendered ' · '-joined
+  badge: 'PILOT',             // in use: PILOT | ACTIVE | SHIPPED | ARCHIVE
   badgeCls: 'warn',           // optional: '' | 'warn' (accent) | 'live' (filled)
-  href: '#/pocket-professor', // optional — renders "▶ Open file →"
+  href: '#/pocket-professor', // optional — internal route, renders "▶ Open file →"
+  live: 'https://learn.pakfro.dev', // optional — renders "▶ Pilot →"
+  repo: 'https://github.com/alitahir6001/<repo>', // optional, public repos only — "▶ Source →"
   art: null,                  // null = "—" placeholder; a URL string renders an <img>
 }
 ```
 
-Rendered as a 2×2 card grid (`.cd-ch-grid`), collapsing to one column on mobile. Adding
-a fifth channel makes it 2+2+1 — check it looks right. The header count
+Rendered as a two-column card grid (`.cd-ch-grid`), collapsing to one column on mobile. An
+odd number of cards leaves the last one alone on its row — check it looks right. The header count
 (`{PROJECT_CHANNELS.length} routed`) updates itself.
 
 ### `TRAJ_ROLES` — `cd-trajectory.jsx`
 
 ```js
 {
-  when: '2025 — NOW', co: 'IDEA · Richmond, VA', meta: 'Systems Developer II',
-  title: 'Systems Developer II',
+  when: '2025 — NOW', co: 'IDEA', meta: 'Systems Developer II',
+  title: 'Systems Developer II — Data Whispers team',
   sum: 'One-paragraph summary of the role and its context.',
   bullets: [
     ['Plain text, ', 'emphasized fragment', ' more plain text.'],
@@ -82,11 +83,11 @@ fine — it renders as plain text. Order is most-recent-first; there is no sort.
 ### `TRAJ_SKILLS` — `cd-trajectory.jsx`
 
 ```js
-{ k: 'Cloud & DevOps', v: 'AWS (ECS, EC2, …) · Docker · Terraform · GitHub Actions · Git' }
+{ k: 'Cloud & DevOps', v: 'GitHub Actions · AWS (ECS, EC2, …) · Docker · Terraform · Jenkins · TeamCity' }
 ```
 
-Convention: ` · ` separators, and hedge honestly in-line — the real entries say
-`Python, FastAPI & Flask (earlier work)` and `C#, Django (exposure)`.
+Convention: ` · ` separators, and hedge honestly in-line — a real entry says
+`PostgreSQL (working knowledge)`.
 
 ### `FIELD_NOTES` — `cd-fieldnotes.jsx`
 
@@ -113,11 +114,11 @@ Every factual claim needs a source before it ships:
 
 | Claim type | Acceptable source |
 |---|---|
-| Job title, dates, employer, role bullets | `docs/ali-tahir-resume.pdf` (and the `2026_resume.html` it was generated from). If résumé and repo disagree, **ask Ali which is public** — this already happened with PP's v1 date (résumé says 2024, first commit is 2025-03). |
+| Job title, dates, employer, role bullets | The résumé canon: read `job-apply/data/resumes/README.md` (another repo) for which file is current. There is no résumé in this repo. If résumé and repo disagree, **ask Ali which is public** — this already happened with PP's v1 date (résumé says 2024, first commit is 2025-03). |
 | A project's stack, behavior, or status | The actual repo, read via `gh`. Pocket Professor lives in **other repos** (`pock_prof_playground` = current; also `pocket_professor`). Never infer a stack from the site's own older copy — that is how the Python/FastAPI error survived. |
-| Pocket Professor version history | `docs/pocket-professor-version-history.md` (v0.1 2025-03 → v0.5 → V2 pivot 2026-02 → pilot). |
+| Pocket Professor version history | `docs/pocket-professor-version-history.md` (v0.01 2025-03 → v0.05 → V2 pivot 2026-02 → live pilot 2026-11-14). |
 | Metrics and numbers (`90%`, `80,000+`, `560+ branches`, `14 APIs`) | Ali confirmed, or the résumé. Never estimate, never round up, never invent. |
-| **Current PP behavior** | ⛔ Nothing is acceptable yet — the card + detail are PARKED until Ali runs the v2 pilot. Don't write it from assumptions. |
+| **Current PP behavior** | `pock_prof_playground`'s `.ai/handoff.md`, then its code. Say what runs, and what is built but not wired; don't write it from assumptions. ⛔ Outcome claims (that it helps anyone learn or finish) stay blocked until PP's n=3 test has a result. |
 
 If you cannot source it: leave it out, or ask. "Plausible" is the failure mode, not the
 goal.
@@ -125,8 +126,8 @@ goal.
 ## House voice
 
 - First person, plain, slightly wry. Real sentences, not marketing.
-- **Honest hedging is a feature.** The site says `PRE-PILOT`, "where I'm leveling up",
-  "(earlier work)", "(exposure)". Keep those hedges — do not upgrade them.
+- **Honest hedging is a feature.** The site says "invite-only pilot, with me as the first
+  user", "(working knowledge)", "not yet verified on real hardware". Keep those hedges — do not upgrade them.
 - Console vocabulary in chrome and labels, plain English in body copy. Don't jargon-up
   the prose; a previous pass explicitly *de*-jargoned the blog copy.
 - No compensation talk on `#/hire` (deliberate).
@@ -136,25 +137,22 @@ goal.
 
 ## Consistency traps
 
-- **Pocket Professor is described in four places** — the home hero (`cd-home.jsx`), the
-  CH-01 card (`cd-projects.jsx`), the detail page (`cd-detail.jsx`), and its
-  `TRAJ_ROLES` entry. They currently use different framings ("self-taught learners in
-  high-attrition industries" vs "career-changers"). When the park lifts, reconcile all
-  four in one pass.
-- The résumé PDF is linked from **both** Trajectory and Hire — regenerating it means
-  checking both.
-- `images/` holds only two files, both used on `#/about`. A project card's `art` field
-  needs a real screenshot added there first; PP's FIG.01 screenshot is still pending
-  the pilot.
+- **Pocket Professor is described in four places** — the CH-01 card (`cd-projects.jsx`), the
+  detail page (`cd-detail.jsx`), About §03 (`cd-about.jsx`), and the Projects blurb on home
+  (`cd-home.jsx`). The first three name the same audience ("motivated autodidacts who want to
+  change careers"). When PP changes, check all four in one pass.
+- The site has no résumé download (removed 2026-08-11, ADR-0013). Don't link one.
+- A project card's `art` field needs a real image added to `images/` first; without one it
+  stays `null`. PP's FIG.01 (`cd-detail.jsx`) is a dated live-pilot screenshot, so its caption
+  date changes with the image.
 
 ## Provenance and maintenance
 
-Authored 2026-07-06 against `dev` @ `156e4d9`, with the uncommitted
-`cd-projects.jsx` / `cd-theme.jsx` / `cd-trajectory.jsx` working-tree changes included
-(Ali: finished work, not yet committed). Re-verify shapes:
+Authored 2026-07-06; shapes, sources and Pocket Professor status re-checked 2026-12-22 against
+`main` @ `c09ca05`. Re-verify shapes:
 
 ```bash
-grep -n "^const PROJECT_CHANNELS\|^const TRAJ_ROLES\|^const TRAJ_SKILLS\|^const FIELD_NOTES\|^const CD_NAV" cd-*.jsx
+grep -n "^const HOME_CHANNELS\|^const PROJECT_CHANNELS\|^const TRAJ_ROLES\|^const TRAJ_SKILLS\|^const FIELD_NOTES\|^const CD_NAV" cd-*.jsx
 ```
 
 ```bash
