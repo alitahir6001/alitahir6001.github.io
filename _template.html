@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- page:notice -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- No third-party origins: React and JetBrains Mono are both self-hosted in vendor/.
+       style-src keeps unsafe-inline for cd-theme's injected <style>. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+  <meta name="robots" content="index, follow">
+  <!-- page:head -->
+
+  <link href="/vendor/fonts/fonts.css" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #08080a; }
+  </style>
+  <!-- Without JS nothing adds .is-in or ticks the clock: show the text, hide the clock. -->
+  <noscript><style>
+    [data-reveal], .cd-tele.rev .cell { opacity: 1 !important; transform: none !important; }
+    .cd-status .clock { visibility: hidden; }
+  </style></noscript>
+  <!-- Production React 18.3.1 (minified), vendored so there's no third-party script origin.
+       No in-browser Babel — JSX is precompiled into build/*.js -->
+  <script src="/vendor/react.production.min.js"></script>
+  <script src="/vendor/react-dom.production.min.js"></script>
+</head>
+<body>
+  <div id="root"><!-- page:body --></div>
+  <!-- Compiled output of the cd-*.jsx files. Load order is load-bearing:
+       tweaks-panel + cd-theme define globals the pages use; cd-app renders last. -->
+  <script src="/build/tweaks-panel.js"></script>
+  <script src="/build/cd-theme.js"></script>
+  <script src="/build/cd-home.js"></script>
+  <script src="/build/cd-detail.js"></script>
+  <script src="/build/cd-projects.js"></script>
+  <script src="/build/cd-fieldnotes.js"></script>
+  <script src="/build/cd-trajectory.js"></script>
+  <script src="/build/cd-about.js"></script>
+  <script src="/build/cd-hire.js"></script>
+  <script src="/build/cd-app.js"></script>
+</body>
+</html>

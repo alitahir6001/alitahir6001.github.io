@@ -1,6 +1,6 @@
 ---
 name: pakfro-site-research-frontier
-description: Open problems where pakfro.dev could advance past its current state — discoverability/SEO for a hash-routed static SPA, click analytics without a backend or trackers, markdown rendering with no bundler, a live Pocket Professor demo from a static host, and when a Vite migration is actually justified. Use when planning what to build next, evaluating a feature idea, or asking "what's missing / what should I work on".
+description: Open problems where pakfro.dev could advance past its current state — click analytics without a backend or trackers, markdown rendering with no bundler, a live Pocket Professor demo from a static host, and when a Vite migration is actually justified. Use when planning what to build next, evaluating a feature idea, or asking "what's missing / what should I work on".
 ---
 
 # pakfro-site research frontier
@@ -16,35 +16,13 @@ Ranked by leverage on the site's actual purpose: getting Ali hired.
 
 ---
 
-## F1 — Search engines can index only one page (highest leverage, most concrete)
+## F1 — One indexable page — ✅ BUILT 2026-12-24 (ADR-0018)
 
-**Why the current approach falls short.** Every route is a hash fragment
-(`#/trajectory`, `#/pocket-professor`). Crawlers do not index hash fragments as
-separate URLs, which `sitemap.xml` openly concedes by listing only the root, so the whole
-site is one indexable page. The page-level half is done: `index.html` carries a
-description, canonical, Open Graph, Twitter card, and the security policies (ADR-0009).
-It still has **no structured data** (no JSON-LD, verified 2026-12-22).
+The build now writes one real HTML file per page with its text, title, description and JSON-LD,
+and lists each in `sitemap.xml`. How it works: architecture contract, Invariant 4.
 
-**The asset.** All content is already structured data in plain arrays (`TRAJ_ROLES`,
-`PROJECT_CHANNELS`, `FIELD_NOTES`) and the build is a script you control (`build.mjs`),
-so generating static artifacts from that content is a small step, not a rewrite.
-
-**First three steps.**
-1. ✅ Done: the `<meta>` block (description, Open Graph, `twitter:card`, CSP, referrer,
-   permissions) and the share image (`images/og.png`).
-2. Add a JSON-LD `Person` block (name, job title, `sameAs` → GitHub/LinkedIn) to
-   `index.html` — the highest-value structured data for a personal portfolio.
-3. Prototype prerendering in `build.mjs`: emit one real static HTML file per route
-   (`/projects/index.html`, `/trajectory/index.html`) containing the page's
-   text and a redirect/hydration into the hash app. This is the step that turns hash
-   routes into indexable URLs without adopting a router or Pages rewrites.
-
-**You have a result when:** `site:pakfro.dev` returns more than one URL in Google, and a
-pasted `pakfro.dev` link unfurls with a title, description, and image in Slack or
-LinkedIn. Both are directly observable.
-
-**Fenced off:** switching to path-based routing to fix this. Pages has no rewrite rules;
-it 404s on refresh. Prerendering achieves the goal without breaking the routing contract.
+**Still to confirm, after it is live:** `site:pakfro.dev` returns more than one URL in Google.
+Submitting the sitemap in Google Search Console speeds that up and needs Ali's account.
 
 ---
 
@@ -58,22 +36,20 @@ site is a zero-backend static host: there is nothing to receive an event. The na
 CSP is deliberately strict, and Ali's writing is explicitly anti-surveillance
 ("I never needed an internet connection, let alone a paid subscription").
 
-**The asset.** A CSP-strict, dependency-light site and a hash router that already emits
-a `hashchange` event on every navigation — a natural, free instrumentation point.
+**The asset.** A CSP-strict, dependency-light site and a real page load per navigation, which
+any page-view counter picks up.
 
 **First three steps.**
 1. Decide the privacy bar with Ali first: cookieless and no consent banner, or nothing.
    That single decision eliminates most of the option space.
 2. Evaluate exactly two cookieless candidates (Plausible, self-hosted or paid, vs.
-   GoatCounter) on: one script tag, no cookies, CSP-compatible, hash-route support. Hash
-   routes are the discriminator — many analytics tools only count page loads and would
-   record a single pageview for the entire session.
+   GoatCounter) on: one script tag, no cookies, CSP-compatible.
 3. Build the linktree page as a normal route first (`cd-links.jsx` + `links.json`,
    following the three-touch recipe in `pakfro-site-architecture-contract`), with
    analytics as a separable second commit — so the page ships even if the analytics
    question stalls.
 
-**You have a result when:** navigating `#/` → `#/projects` → `#/trajectory`
+**You have a result when:** navigating `/` → `/projects/` → `/trajectory/`
 in one session produces three distinct route events in the dashboard, with no cookie set
 (verifiable in devtools → Application → Cookies).
 
@@ -121,7 +97,7 @@ types without changing any consumer but the renderer.
 3. Convert "Old is Gold" to the new shape, removing the literal `* *`.
 
 **You have a result when:** the post renders at least one emphasized phrase and one
-captioned image, the list blurb at `#/field-notes` is unchanged, and no new runtime
+captioned image, the list blurb at `/field-notes/` is unchanged, and no new runtime
 dependency appears in `index.html`.
 
 **Fenced off:** pulling in `marked`/`markdown-it` via a CDN script tag. It re-introduces
@@ -167,7 +143,7 @@ bottleneck.
   catch load-order bugs.
 - The site needs a real dependency (a date library, a markdown parser, a chart library)
   that cannot responsibly come from a CDN — F4 is the likeliest trigger.
-- Prerendering (F1, step 3) turns out to need a real bundler to be maintainable.
+- Prerendering (F1, `prerender.mjs`) turns out to need a real bundler to be maintainable.
 
 **You have a result when:** you can name which trigger fired, with the specific change it
 blocked. Absent that, the correct action is to do nothing — a migration here costs a

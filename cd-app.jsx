@@ -1,6 +1,7 @@
-// Console Dossier — app shell. Locked to OXBLOOD. Hash routing (#/ home,
-// #/pocket-professor detail). A small Tweaks panel lets you dial the air:
-// spacing rhythm, ambient lounge glow, and rule weight.
+// Console Dossier — app shell. Locked to OXBLOOD. Each page is its own URL, and
+// ROUTES below is the one list of them: build.mjs reads it to write a real HTML file
+// per page and the sitemap. A small Tweaks panel lets you dial the air: spacing
+// rhythm, ambient lounge glow, and rule weight.
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "space": "lounge",
@@ -21,32 +22,76 @@ const SHOW_TWEAKS = (() => {
   }
 })();
 
+// One entry per page. title + description go into that page's <head>, so keep every
+// title unique and every description true to the page's own copy.
+const ROUTES = [
+  {
+    path: '/', Page: Home,
+    title: 'Ali Tahir — Console Dossier',
+    description: 'Ali Tahir — software engineer. Projects and career trajectory, filed as a console dossier.',
+  },
+  {
+    path: '/pocket-professor/', Page: Detail,
+    title: 'Pocket Professor, an adaptive learning platform — Ali Tahir',
+    description: 'How Pocket Professor works: an adaptive learning platform for career-changing autodidacts, live as an invite-only pilot. Agents, adaptation engine, specs, and build log.',
+  },
+  {
+    path: '/projects/', Page: Projects,
+    title: 'Projects — Ali Tahir',
+    description: "Ali Tahir's projects: Pocket Professor, agent tooling for Claude Code, an audio remastering tool, a request visualizer, and a ZuneHD revival.",
+  },
+  ...(SHOW_FIELD_NOTES ? [
+    ...FIELD_NOTES.filter((n) => n.status === 'live').map((n) => ({
+      path: '/field-notes/' + n.slug + '/', Page: FieldNotes,
+      title: n.title + ' — Ali Tahir',
+      description: excerpt(n),
+    })),
+    {
+      path: '/field-notes/', Page: FieldNotes,
+      title: 'Field Notes — Ali Tahir',
+      description: 'Engineering lessons, AI, and the occasional love letter to old software and hardware, by Ali Tahir.',
+    },
+  ] : []),
+  {
+    path: '/trajectory/', Page: Trajectory,
+    title: 'Experience, skills and research — Ali Tahir',
+    description: "Ali Tahir's career record: software engineering, enterprise authentication, and psychology research, plus skills, education, and certifications.",
+  },
+  {
+    path: '/about/', Page: About,
+    title: 'About — Ali Tahir',
+    description: 'How Ali Tahir went from experimental psychology research to shipping production software, and the thinking behind Pocket Professor.',
+  },
+  {
+    path: '/hire/', Page: Hire,
+    title: 'Contact — Ali Tahir',
+    description: 'How to reach Ali Tahir, a software engineer in Richmond, Virginia: email, GitHub, and LinkedIn.',
+  },
+];
+
+// The site used hash routes (#/projects) until 2026-12. Links to them are out in the
+// world, so send each one to its page. Same substring match as the old router; the
+// order of ROUTES settles overlaps (a post before its list).
+function legacyPath(hash) {
+  const r = ROUTES.find((x) => x.path !== '/' && hash.indexOf(x.path.slice(1, -1)) !== -1);
+  return r ? r.path : null;
+}
+
+function currentRoute() {
+  const path = location.pathname.replace(/index\.html$/, '').replace(/\/*$/, '/');
+  return ROUTES.find((r) => r.path === path) || ROUTES[0];
+}
+
 function App() {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
-  const [route, setRoute] = React.useState(() => location.hash || '#/');
-
-  React.useEffect(() => {
-    const f = () => setRoute(location.hash || '#/');
-    window.addEventListener('hashchange', f);
-    return () => window.removeEventListener('hashchange', f);
-  }, []);
-
-  React.useEffect(() => { window.scrollTo(0, 0); }, [route]);
+  const { Page } = currentRoute();
 
   const style = { ...OXBLOOD.vars, '--glow': String(t.glow / 100) };
-
-  let Page = Home;
-  if (route.indexOf('pocket-professor') !== -1) Page = Detail;
-  else if (route.indexOf('projects') !== -1) Page = Projects;
-  else if (SHOW_FIELD_NOTES && route.indexOf('field-notes') !== -1) Page = FieldNotes;
-  else if (route.indexOf('trajectory') !== -1) Page = Trajectory;
-  else if (route.indexOf('about') !== -1) Page = About;
-  else if (route.indexOf('hire') !== -1) Page = Hire;
 
   return (
     <React.Fragment>
       <GlobalStyle />
-      <div className="cd" data-frame={t.frame} data-space={t.space} style={style} key={route}>
+      <div className="cd" data-frame={t.frame} data-space={t.space} style={style}>
         <Page theme={OXBLOOD} />
       </div>
 
@@ -80,4 +125,16 @@ function App() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+// build.mjs also runs this file, without a document, to prerender <App />.
+if (typeof document !== 'undefined') {
+  const followLegacyHash = () => {
+    const to = location.hash ? legacyPath(location.hash) : null;
+    if (!to) return false;
+    location.replace(to);
+    return true;
+  };
+  window.addEventListener('hashchange', followLegacyHash);
+  // createRoot, not hydrateRoot: the prerendered HTML is for crawlers and no-JS
+  // visitors, and the live clock could never match it.
+  if (!followLegacyHash()) ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Read-only. Flags any cd-*.jsx / tweaks-panel.jsx that is NEWER than its build/*.js,
 # and any .jsx staged/modified in git without its matching build/*.js also modified.
+# Also flags any page source newer than the generated index.html (every build rewrites it).
 # Exit 1 if anything is stale — safe to use as a pre-commit sanity check.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
@@ -15,6 +16,12 @@ for f in *.jsx; do
     stale=1
   elif [ "$f" -nt "$out" ]; then
     echo "  STALE    $out  (older than $f)"
+    stale=1
+  fi
+done
+for f in *.jsx _template.html prerender.mjs; do
+  if [ "$f" -nt index.html ]; then
+    echo "  STALE    generated HTML pages  (older than $f) — run: npm run build"
     stale=1
   fi
 done

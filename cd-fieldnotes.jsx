@@ -1,7 +1,7 @@
-// Console Dossier — Field Notes (#/field-notes). Writing index + in-app reader.
+// Console Dossier — Field Notes (/field-notes/). Writing index + in-app reader.
 // To ADD A POST, drop an object at the TOP of FIELD_NOTES (newest first):
 //   - status 'live' needs a `slug` + `body` (array of paragraph strings); it renders
-//     at #/field-notes/<slug> and shows a "Read" link + PUBLISHED badge.
+//     at /field-notes/<slug>/ and shows a "Read" link + PUBLISHED badge.
 //   - status 'draft' just lists with "Draft in progress" + DRAFT badge (no body needed).
 // The list blurb is auto-derived from the first sentences of body[0] — no `dek` needed.
 // The reader is FieldNotePost; the list is FieldNotesList; FieldNotes routes between them.
@@ -28,9 +28,9 @@ const FIELD_NOTES = [
   },
 ];
 
-// Pull a post slug out of the hash: #/field-notes/<slug>
+// Pull a post slug out of the path: /field-notes/<slug>/
 function fieldNoteSlug() {
-  const m = (location.hash || '').match(/field-notes\/([^/?#]+)/);
+  const m = location.pathname.match(/field-notes\/([^/?#]+)/);
   return m ? m[1] : null;
 }
 
@@ -51,7 +51,7 @@ function FieldNotePost({ post }) {
       <StatusBar station="TRANSMISSION LOG" cur="notes" />
 
       <div className="cd-back" data-reveal>
-        <a href="#/field-notes"><span className="a">←</span> FIELD NOTES</a> &nbsp;/&nbsp; {post.title.toUpperCase()}
+        <a href="/field-notes/"><span className="a">←</span> FIELD NOTES</a> &nbsp;/&nbsp; {post.title.toUpperCase()}
       </div>
 
       <section className="cd-intro" style={{ paddingBottom: 32 }}>
@@ -99,7 +99,7 @@ function FieldNotesList() {
             <div>
               <h3>{n.title}</h3>
               <p>{excerpt(n)}</p>
-              <div className="read">{live ? <a href={'#/field-notes/' + n.slug} style={{ color: 'inherit', textDecoration: 'none' }}>▶ Read transmission →</a> : '◷ Draft in progress'}</div>
+              <div className="read">{live ? <a href={'/field-notes/' + n.slug + '/'} style={{ color: 'inherit', textDecoration: 'none' }}>▶ Read transmission →</a> : '◷ Draft in progress'}</div>
             </div>
             <div className="right">
               <div><span className="k">TOPIC</span> · {n.topic}</div>
@@ -115,7 +115,7 @@ function FieldNotesList() {
   );
 }
 
-// Router: a post slug in the hash → reader; otherwise the list.
+// Router: a post slug in the path → reader; otherwise the list.
 function FieldNotes() {
   const slug = fieldNoteSlug();
   const post = slug ? FIELD_NOTES.find((n) => n.slug === slug && n.status === 'live') : null;

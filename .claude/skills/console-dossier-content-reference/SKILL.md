@@ -20,8 +20,8 @@ globals, routing internals → `pakfro-site-architecture-contract`.
 |---|---|
 | **Console Dossier** | The site's design language: a dimly-lit lounge readout / declassified file. Monospace (JetBrains Mono), uppercase micro-labels, section bands (`§ 01`), station names in the status bar, `▶` and `→` glyphs. |
 | **OXBLOOD** | The single locked palette, defined in `cd-theme.jsx` as `OXBLOOD.vars` (CSS custom properties like `--paper`, `--accent-ink`, `--rule`). There is no theme switcher. |
-| **Channel** | A project card on `#/projects`, numbered from `CH-01`. The home page numbers its page rows the same way. |
-| **Field Note** | A blog post. `#/field-notes`, with an in-app reader at `#/field-notes/<slug>`. Hidden while `SHOW_FIELD_NOTES` is false (`cd-theme.jsx`, ADR-0012). |
+| **Channel** | A project card on `/projects/`, numbered from `CH-01`. The home page numbers its page rows the same way. |
+| **Field Note** | A blog post. `/field-notes/`, with an in-app reader at `/field-notes/<slug>/`. Hidden while `SHOW_FIELD_NOTES` is false (`cd-theme.jsx`, ADR-0012). |
 | **Station** | The label in the status bar identifying the current page (`GROUND STATION`, `CHANNEL DIRECTORY`, `SERVICE RECORD`, `OPEN CHANNEL`). |
 | **Tweaks panel** | A local-only design tool (spacing / glow / rule weight). Hidden on the live site. Not content. |
 
@@ -32,13 +32,15 @@ component that renders it.**
 
 | Route | File | Content shape |
 |---|---|---|
-| `#/` | `cd-home.jsx` | `HOME_CHANNELS` array (one row per page) + an inline JSX greeting |
-| `#/projects` | `cd-projects.jsx` | `PROJECT_CHANNELS` array |
-| `#/field-notes`, `#/field-notes/<slug>` | `cd-fieldnotes.jsx` | `FIELD_NOTES` array |
-| `#/trajectory` | `cd-trajectory.jsx` | `TRAJ_ROLES` + `TRAJ_SKILLS` arrays |
-| `#/pocket-professor` | `cd-detail.jsx` | Inline JSX. Live copy; PP claims have their own row in the sourcing table below. |
-| `#/about` | `cd-about.jsx` | Inline JSX + two `images/` figures |
-| `#/hire` | `cd-hire.jsx` | Inline JSX prose |
+| `/` | `cd-home.jsx` | `HOME_CHANNELS` array (one row per page) + an inline JSX greeting |
+| `/projects/` | `cd-projects.jsx` | `PROJECT_CHANNELS` array |
+| `/field-notes/`, `/field-notes/<slug>/` | `cd-fieldnotes.jsx` | `FIELD_NOTES` array |
+| `/trajectory/` | `cd-trajectory.jsx` | `TRAJ_ROLES` + `TRAJ_SKILLS` arrays |
+| `/pocket-professor/` | `cd-detail.jsx` | Inline JSX. Live copy; PP claims have their own row in the sourcing table below. |
+| `/about/` | `cd-about.jsx` | Inline JSX + two `images/` figures |
+| `/hire/` | `cd-hire.jsx` | Inline JSX prose |
+| Page titles, search descriptions | `cd-app.jsx` → `ROUTES` | `{ path, Page, title, description }` — titles and descriptions must be unique, and sourced like any other copy |
+| Structured data about Ali | `prerender.mjs` → `PERSON` | schema.org Person; only facts the site already states |
 | Nav labels | `cd-theme.jsx` → `CD_NAV` | `{ key, label, href }` |
 
 ## Data-array shapes (verified 2026-12-22)
@@ -52,7 +54,7 @@ component that renders it.**
   stack: ['node · fastify · ts', 'react · vite · tailwind'],  // rendered ' · '-joined
   badge: 'PILOT',             // in use: PILOT | ACTIVE | SHIPPED | ARCHIVE
   badgeCls: 'warn',           // optional: '' | 'warn' (accent) | 'live' (filled)
-  href: '#/pocket-professor', // optional — internal route, renders "▶ Open file →"
+  href: '/pocket-professor/', // optional — internal route, renders "▶ Open file →"
   live: 'https://learn.pakfro.dev', // optional — renders "▶ Pilot →"
   repo: 'https://github.com/alitahir6001/<repo>', // optional, public repos only — "▶ Source →"
   art: null,                  // null = "—" placeholder; a URL string renders an <img>
@@ -93,7 +95,7 @@ Convention: ` · ` separators, and hedge honestly in-line — a real entry says
 
 ```js
 {
-  slug: 'old-is-gold',          // required for live posts; the URL is #/field-notes/<slug>
+  slug: 'old-is-gold',          // required for live posts; the URL is /field-notes/<slug>/
   title: 'Old is Gold',
   status: 'live',               // 'live' → reader + PUBLISHED badge; 'draft' → listed only
   topic: 'tech · nostalgia',
@@ -130,7 +132,7 @@ goal.
   user", "(working knowledge)", "not yet verified on real hardware". Keep those hedges — do not upgrade them.
 - Console vocabulary in chrome and labels, plain English in body copy. Don't jargon-up
   the prose; a previous pass explicitly *de*-jargoned the blog copy.
-- No compensation talk on `#/hire` (deliberate).
+- No compensation talk on `/hire/` (deliberate).
 - Field Notes posts keep Ali's voice verbatim — fix typos only. "Old is Gold" is
   colloquial on purpose.
 - Footer "ACK" stamps (`DIR · 05`, `LOG · 02`) are decorative and intentional; leave them.

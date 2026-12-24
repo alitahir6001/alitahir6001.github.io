@@ -6,27 +6,27 @@
 // come from position, so the list renumbers itself.
 const HOME_CHANNELS = [
   {
-    href: '#/projects', label: 'Projects', of: 'builds · routed',
+    href: '/projects/', label: 'Projects', of: 'builds · routed',
     blurb: "Here's some stuff I've made: a learning platform with three AI agents behind strict output contracts, the agent tooling I use daily, and a few hardware detours.",
     badge: 'BUILDS',
   },
   {
-    href: '#/field-notes', label: 'Field Notes', of: 'writing · routed', gated: !SHOW_FIELD_NOTES,
+    href: '/field-notes/', label: 'Field Notes', of: 'writing · routed', gated: !SHOW_FIELD_NOTES,
     blurb: 'Engineering lessons, AI, and the occasional love letter to the old software and hardware that made me a builder.',
     badge: 'WRITING',
   },
   {
-    href: '#/trajectory', label: 'Trajectory', of: 'record · stable',
+    href: '/trajectory/', label: 'Trajectory', of: 'record · stable',
     blurb: 'What I can do and where I did it — enterprise SSO at scale, then the shift to building with LLMs.',
     badge: 'RECORD',
   },
   {
-    href: '#/about', label: 'About', of: 'personal · stable',
+    href: '/about/', label: 'About', of: 'personal · stable',
     blurb: 'How a psychology researcher ended up shipping production software, and what carried over.',
     badge: 'PERSONAL',
   },
   {
-    href: '#/hire', label: 'Hit me up', of: 'contact · open',
+    href: '/hire/', label: 'Hit me up', of: 'contact · open',
     blurb: "The work I want to do next — AI at the intersection of human behavior — and how to reach me.",
     badge: 'CONTACT',
   },

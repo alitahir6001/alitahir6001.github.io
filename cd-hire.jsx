@@ -1,4 +1,4 @@
-// Console Dossier — Hit me up (#/hire). Contact page. Deliberately minimal: what I'm
+// Console Dossier — Hit me up (/hire/). Contact page. Deliberately minimal: what I'm
 // looking for and how to reach me. No compensation talk, no capability list — the
 // capabilities live on Trajectory and the evidence lives on About.
 // This is the ONLY page that states availability.

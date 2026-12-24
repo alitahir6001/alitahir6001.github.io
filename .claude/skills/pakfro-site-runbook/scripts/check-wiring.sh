@@ -2,7 +2,7 @@
 # Read-only. Verifies the three-touch wiring invariant for every page file:
 #   1. cd-<name>.jsx exists and publishes a window.<X> global
 #   2. it is listed in build.mjs ENTRIES
-#   3. it has a <script> tag in index.html, and cd-app is LAST
+#   3. it has a <script> tag in _template.html, and cd-app is LAST
 # Exit 1 if any wiring is broken.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
@@ -11,7 +11,7 @@ fail=0
 
 sources=$(ls *.jsx | sed 's/\.jsx$//' | sort)
 entries=$(sed -n "/^const ENTRIES/,/^\];/p" build.mjs | grep -o "'[^']*'" | tr -d "'" | sort)
-scripts=$(grep -o 'build/[A-Za-z0-9._-]*\.js' index.html | sed 's|build/||;s|\.js$||')
+scripts=$(grep -o 'build/[A-Za-z0-9._-]*\.js' _template.html | sed 's|build/||;s|\.js$||')
 
 echo "== sources vs build.mjs ENTRIES =="
 if diff <(echo "$sources") <(echo "$entries") >/dev/null; then
@@ -23,11 +23,11 @@ else
 fi
 
 echo
-echo "== ENTRIES vs index.html script tags =="
+echo "== ENTRIES vs _template.html script tags =="
 if diff <(echo "$entries") <(echo "$scripts" | sort) >/dev/null; then
-  echo "  ok — every built file is loaded by index.html"
+  echo "  ok — every built file is loaded by _template.html"
 else
-  echo "  MISMATCH (< in ENTRIES, > in index.html):"
+  echo "  MISMATCH (< in ENTRIES, > in _template.html):"
   diff <(echo "$entries") <(echo "$scripts" | sort) | sed 's/^/    /'
   fail=1
 fi
