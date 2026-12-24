@@ -1,6 +1,6 @@
 ---
 name: pakfro-site-architecture-contract
-description: Load-bearing design decisions and invariants of the pakfro.dev Console Dossier site — the window.* global namespace, load-bearing script order in index.html, hash routing by substring match, esbuild non-bundled build, useReveal, and the known-weak points. Use when adding a page or route, touching index.html or build.mjs, debugging "X is not defined" / blank page / wrong page rendering, or wondering why the site has no bundler or modules.
+description: Load-bearing design decisions and invariants of the pakfro.dev Console Dossier site — the window.* global namespace, load-bearing script order in _template.html, one prerendered HTML file per route, esbuild non-bundled build, useReveal, and the known-weak points. Use when adding a page or route, touching _template.html, prerender.mjs or build.mjs, debugging "X is not defined" / blank page / wrong page rendering, or wondering why the site has no bundler or modules.
 ---
 
 # pakfro-site architecture contract
@@ -16,7 +16,7 @@ even allowed to make the change → `pakfro-site-change-control`. Page copy →
 ## The shape of the thing
 
 ```
-index.html
+_template.html  (the build fills it in once per page → index.html, <page>/index.html)
   ├─ <head>: JetBrains Mono (vendor/fonts/fonts.css) + React 18.3.1 + ReactDOM 18.3.1
   │          production UMD, all self-hosted in vendor/  →  global React / ReactDOM
   └─ <body>: <div id="root"> + ten plain <script> tags, in a LOAD-BEARING ORDER:
@@ -53,7 +53,7 @@ changes (`bundle: false`), and it keeps output debuggable as ten small files.
 **Violate it and:** a page that forgets `window.X = X` throws `X is not defined` in
 `cd-app.jsx` and the whole app fails to render — blank page, not a partial one.
 
-## Invariant 2 — script order in `index.html`
+## Invariant 2 — script order in `_template.html`
 
 Order is: definitions before use, `cd-app` last.
 
@@ -62,44 +62,38 @@ Order is: definitions before use, `cd-app` last.
   by the time it runs, every `window.Page` must already exist.
 
 **Violate it and:** `ReferenceError` at load, blank page. This is why `build.mjs` says
-its own `ENTRIES` order is cosmetic — **the order that matters lives in `index.html`.**
+its own `ENTRIES` order is cosmetic — **the order that matters lives in `_template.html`.**
 
 ## Invariant 3 — the build is committed output
 
 GitHub Pages serves this repo's files directly. There is no server-side build. So
-`build/*.js` is a **committed artifact**, and a `.jsx` edit is only real once rebuilt.
+`build/*.js`, like the generated HTML, is a **committed artifact**, and a `.jsx` edit is only real once rebuilt.
 `bundle: false` is deliberate; adding `--bundle` would wrap each file in its own scope
 and silently break every global. See `pakfro-site-change-control` for the commit gate
 and `pakfro-site-runbook` for the commands.
 
-## Invariant 4 — hash routing by substring match
+## Invariant 4 — one URL and one HTML file per page (ADR-0018)
 
-`cd-app.jsx` is the entire router:
+`ROUTES` in `cd-app.jsx` is the only list of pages: `{ path, Page, title, description }`.
+Two things read it:
 
-```js
-let Page = Home;
-if (route.indexOf('pocket-professor') !== -1) Page = Detail;
-else if (route.indexOf('projects') !== -1) Page = Projects;
-else if (route.indexOf('field-notes') !== -1) Page = FieldNotes;
-… trajectory, about, hire; anything unmatched falls through to Home.
-```
+- **The build.** `prerender.mjs` loads `build/*.js` in a Node sandbox with no `document`,
+  renders `<App />` per route into `_template.html`, and writes `index.html`,
+  `<page>/index.html` and `sitemap.xml`. Titles, descriptions and paths must be unique or
+  the build fails.
+- **The browser.** `currentRoute()` matches `location.pathname` exactly; an unknown path
+  renders Home. Links are plain hrefs (`/projects/`), so navigation is a page load.
 
-- It matches on `location.hash` with `indexOf`, **not** exact equality — so
-  `#/field-notes/old-is-gold` still resolves to `FieldNotes`, which then does its own
-  second-level routing (`fieldNoteSlug()` regex → `FieldNotePost` or `FieldNotesList`).
-- `<div className="cd" … key={route}>` — the `key` forces a **full remount on every
-  route change**. That is what makes `useReveal` re-run and re-reveal content.
-- `useEffect(() => window.scrollTo(0,0), [route])` resets scroll per navigation.
-- There is no 404: an unknown hash renders Home.
+What follows from it:
 
-**Why hash routing:** GitHub Pages serves static files with no rewrite rules. A real
-path router would 404 on refresh at `/projects`. Switching to path routing requires
-actual Pages rewrite support — don't.
-
-**Known-weak point (real, not hypothetical):** substring matching is order-dependent and
-collision-prone. A future route containing another route's name (e.g. `#/about-projects`)
-would resolve to the earlier branch. Keep new route names distinct, or replace the chain
-with an exact-match map.
+- **Page code runs without a browser during the build.** Nothing may touch `document`, or
+  the clock, while rendering; put it in an effect. `StatusClock` shows how.
+- It uses `createRoot`, not `hydrateRoot`: React replaces the prerendered HTML. Switching to
+  hydration would mismatch on the clock.
+- Asset paths and links are absolute (`/images/…`), because pages live at different depths.
+- `_template.html`'s `<noscript>` style un-hides `data-reveal` content when JS is off.
+- Old `#/page` links are redirected by `legacyPath()`, which keeps the old router's substring
+  match. **Don't remove it**: those links are already out in the world.
 
 ## Invariant 5 — CSS lives in exactly one place
 
@@ -127,7 +121,7 @@ that should animate in carries `data-reveal`. **A new page that forgets `useReve
 render its `data-reveal` elements permanently invisible** — this is the most likely
 "my new page is blank but there are no errors" cause.
 
-## Adding a new page — the three touches
+## Adding a new page — the four touches
 
 Miss any one and you get a blank page or a `ReferenceError`.
 
@@ -135,11 +129,12 @@ Miss any one and you get a blank page or a `ReferenceError`.
    render `<StatusBar station="…" cur="<navkey>" />` at the top and `<Foot … />` at the
    bottom; end the file with `window.<Name> = <Name>;`.
 2. **Add `'cd-<name>'` to `ENTRIES`** in `build.mjs`.
-3. **Add `<script src="build/cd-<name>.js"></script>`** to `index.html` — anywhere after
+3. **Add `<script src="build/cd-<name>.js"></script>`** to `_template.html` — anywhere after
    `cd-theme`, but **before `cd-app`**.
+4. **Add a `ROUTES` entry** in `cd-app.jsx`, with a unique title and description.
 
-Then: add a route branch in `cd-app.jsx`, optionally a `CD_NAV` entry in `cd-theme.jsx`,
-rebuild, and commit `.jsx` + `build/*.js` together.
+Then: optionally add a `CD_NAV` entry in `cd-theme.jsx`,
+rebuild, and commit the `.jsx`, `build/*.js`, generated HTML and sitemap together.
 
 ## Known-weak points (stated plainly)
 
@@ -147,14 +142,14 @@ rebuild, and commit `.jsx` + `build/*.js` together.
 |---|---|
 | ~~React loaded from unpkg CDN with no SRI.~~ | **Closed 2026-09-02.** Vendored into `vendor/` and committed; verified byte-identical across unpkg and jsdelivr before landing. The site has no third-party script origin. |
 | ~~No CSP on the React `index.html`.~~ | **Closed 2026-08-11**, tightened to `script-src 'self'` on 2026-09-02. |
-| Substring route matching (Invariant 4). | Open, currently harmless. |
+| ~~Substring route matching.~~ | **Closed 2026-12-24** (ADR-0018). Exact path match; only the old-link redirect still uses substrings. |
 | No tests, no CI, no linter anywhere in the repo. Verification is manual — see `pakfro-site-runbook`. | By design for a site this size; a real constraint on how confidently anything can change. |
 | Blog has no markdown/emphasis rendering — the live post shows literal `* *`. | Open, low priority. |
 | ~~Google Fonts is a second third-party request (privacy + availability).~~ | **Closed 2026-10-30.** JetBrains Mono self-hosted in `vendor/fonts/` (6 woff2 subsets + Google's `@font-face` CSS, URLs localized); CSP `style-src`/`font-src` dropped the Google origins. |
 
 ## Provenance and maintenance
 
-Authored 2026-07-06 against `dev` @ `156e4d9`; React pinned at 18.3.1 in `index.html`.
+Authored 2026-07-06 against `dev` @ `156e4d9`; React pinned at 18.3.1 in `_template.html`.
 Re-verify:
 
 ```bash

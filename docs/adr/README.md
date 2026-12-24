@@ -9,7 +9,7 @@ Some evidence cites `CLAUDE.md` gotchas or `.ai/` notes. Those files are local a
 - [0001](0001-host-on-github-pages-at-pakfro-dev.md) - Host the site on GitHub Pages at the custom domain pakfro.dev - accepted - 2025-06-03
 - [0002](0002-single-page-react-console-dossier.md) - Rebuild the site as a single-page React "Console Dossier" with content in components - accepted - 2026-06-02
 - [0003](0003-window-globals-and-ordered-script-tags.md) - Share components through window globals loaded by ordered script tags - accepted - 2026-06-02
-- [0004](0004-hash-routing-by-substring-match.md) - Route with the URL hash, matched by substring, without a router library - accepted - 2026-06-02
+- [0004](0004-hash-routing-by-substring-match.md) - Route with the URL hash, matched by substring, without a router library - superseded by ADR-0018 - 2026-06-02
 - [0005](0005-reveal-on-scroll-with-rect-math.md) - Reveal content on scroll with position math, not IntersectionObserver - accepted - 2026-06-02
 - [0006](0006-lock-theme-to-oxblood-gate-tweaks-panel.md) - Lock the theme to OXBLOOD and hide the Tweaks panel from visitors - accepted - 2026-06-02
 - [0007](0007-precompile-jsx-with-esbuild-per-file.md) - Precompile JSX with esbuild per file, unbundled, and commit the output - accepted - 2026-06-03
@@ -23,3 +23,4 @@ Some evidence cites `CLAUDE.md` gotchas or `.ai/` notes. Those files are local a
 - [0015](0015-self-host-fonts-no-third-party-origins.md) - Self-host JetBrains Mono so the site loads nothing from third-party origins - accepted - 2026-10-30
 - [0016](0016-main-is-the-only-branch.md) - Work directly on main; close the dev branch - accepted - 2026-11-08
 - [0017](0017-host-domain-email-on-google-workspace.md) - Host ali@pakfro.dev on Google Workspace, keeping DNS at Porkbun - accepted - 2026-12-13
+- [0018](0018-one-prerendered-html-page-per-route.md) - Give each page its own URL and prerender it to a committed HTML file - accepted - 2026-12-24

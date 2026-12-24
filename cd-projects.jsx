@@ -1,4 +1,4 @@
-// Console Dossier — Projects (#/projects). Channel catalog: Pocket Professor, the agent
+// Console Dossier — Projects (/projects/). Channel catalog: Pocket Professor, the agent
 // tooling, side builds, and hardware work. Data-driven — add a channel by adding an entry
 // to PROJECT_CHANNELS. art: null = placeholder; swap in a URL string to show a screenshot.
 // href = internal route (▶ Open file); repo = public GitHub URL (▶ Source).
@@ -9,7 +9,7 @@ const PROJECT_CHANNELS = [
     body: 'An adaptive learning platform for motivated autodidacts who want to change careers — a problem informed by 15 years of my own service-industry work. V2 is live as an invite-only pilot, with me as the first user: onboarding, a daily professor session that reads each learner\'s history, and email reminders, with every agent response schema-validated before a learner sees it. A deterministic adaptation engine with an audit trail is built; one of its five rules, a shorter session after missed days, is live.',
     stack: ['node · fastify · ts', 'react · vite · tailwind', 'postgres · node:test'],
     badge: 'PILOT', badgeCls: 'warn',
-    href: '#/pocket-professor',
+    href: '/pocket-professor/',
     live: 'https://learn.pakfro.dev',
     // the v2 repo is incomplete — point at the playground, which is public and runnable
     repo: 'https://github.com/alitahir6001/pock_prof_playground',
@@ -21,7 +21,7 @@ const PROJECT_CHANNELS = [
     stack: ['python 3.11 · uv', 'demucs · pytorch', 'pedalboard · pyloudnorm · ffmpeg'],
     badge: 'ACTIVE',
     repo: 'https://github.com/alitahir6001/gain-of-thrones',
-    art: 'images/gain-of-thrones-loudness.svg',
+    art: '/images/gain-of-thrones-loudness.svg',
   },
   {
     id: 'CH-03', of: '· tool · agent harness', title: 'The Advisor',
@@ -53,7 +53,7 @@ const PROJECT_CHANNELS = [
     stack: ['.net 8 · c# · p/invoke', 'macos iokit · win winusb · linux libusb', 'musicbrainz'],
     badge: 'ACTIVE',
     repo: 'https://github.com/alitahir6001/zune-artist-updater',
-    art: 'images/zune-hd-logo.svg',
+    art: '/images/zune-hd-logo.svg',
   },
   {
     id: 'CH-07', of: '· archive · tinkering', title: 'Hardware & IoT',
