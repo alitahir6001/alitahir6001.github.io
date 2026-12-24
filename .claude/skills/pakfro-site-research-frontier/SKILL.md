@@ -132,8 +132,8 @@ the exact third-party-script risk F3 exists to remove, for a nine-paragraph blog
 ## F5 — A live Pocket Professor demo from a static host
 
 **Why the current approach falls short.** PP v2 is live at `learn.pakfro.dev`, but as an
-invite-only pilot, so a reader without an invite gets only the site's description and one
-dashboard screenshot (FIG.01). A hiring portfolio's strongest asset is something a reader
+invite-only pilot, so a reader without an invite gets the site's description, a screenshot
+sample session (FIG.01 to FIG.03) and one live-pilot screenshot (FIG.04). A hiring portfolio's strongest asset is something a reader
 can *use*. PP is a Node/Fastify/Postgres app in a different repo; a static site cannot
 host it, and calling an LLM API from client-side JavaScript would expose a key.
 
@@ -142,9 +142,10 @@ schema-validated, so real output has a known shape a static page can render.
 
 **First three steps.** PP content is no longer parked, but outcome claims stay blocked ⛔
 until PP's n=3 test has a result (see `console-dossier-content-reference`).
-1. ✅ Done: FIG.01 is a live-pilot screenshot, and PP's descriptions were checked in the
+1. ✅ Done: FIG.04 is a live-pilot screenshot, and PP's descriptions were checked in the
    2026-12-14 accuracy audit.
-2. Ship a *recorded* artifact before a live one: a scripted walkthrough or a canned
+2. Partly done: FIG.01 to FIG.03 show one day from a local run, with the bundled example
+   lesson. Still open: a real AI-written session. Ship a *recorded* artifact before a live one: a scripted walkthrough or a canned
    sample plan rendered from static JSON. Zero infrastructure, zero key exposure, most of
    the persuasive value.
 3. Only then evaluate a hosted read-only endpoint (Railway) with strict rate limits.

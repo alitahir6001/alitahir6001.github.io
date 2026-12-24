@@ -1,6 +1,8 @@
 // Console Dossier — Projects (#/projects). Channel catalog: Pocket Professor, the agent
 // tooling, side builds, and hardware work. Data-driven — add a channel by adding an entry
-// to PROJECT_CHANNELS. art: null = placeholder; swap in a URL string to show a screenshot.
+// to PROJECT_CHANNELS. art: null = placeholder; swap in a URL string to show an image, with
+// alt describing it. shot: 'top' | 'center' = screenshot that fills the
+// frame, anchored there, instead of fitting inside it.
 // href = internal route (▶ Open file); repo = public GitHub URL (▶ Source).
 
 const PROJECT_CHANNELS = [
@@ -13,7 +15,8 @@ const PROJECT_CHANNELS = [
     live: 'https://learn.pakfro.dev',
     // the v2 repo is incomplete — point at the playground, which is public and runnable
     repo: 'https://github.com/alitahir6001/pock_prof_playground',
-    art: null,
+    art: 'images/pp-card.png', shot: 'top',
+    alt: 'Two Pocket Professor screens: a sprint dashboard on day 4 of 14, and that day\'s session with a note that it is a shorter one after a few days away',
   },
   {
     id: 'CH-02', of: '· tool · audio', title: 'Gain of Thrones',
@@ -29,7 +32,8 @@ const PROJECT_CHANNELS = [
     stack: ['python · mcp · stdio json-rpc', 'claude code plugin', 'anthropic · gemini · openai'],
     badge: 'SHIPPED',
     repo: 'https://github.com/alitahir6001/the-advisor',
-    art: null,
+    art: 'images/advisor-loop.svg',
+    alt: 'Your task goes to a cheaper workhorse model, which sends a question and context to a stronger advisor model on any provider and gets advice back',
   },
   {
     id: 'CH-04', of: '· method · agent memory', title: 'Agent Memory & Session State',
@@ -37,7 +41,9 @@ const PROJECT_CHANNELS = [
     stack: ['claude code skills · hooks', 'session-state protocol', 'stream-json verification'],
     badge: 'ACTIVE',
     repo: 'https://github.com/alitahir6001/harness',
-    art: null,
+    // data: harness/experiments/stop-gate-test/RESULT.md (2026-10-31, n=3 per arm)
+    art: 'images/stop-hook-test.svg',
+    alt: 'Test of whether an agent checked that its deploy worked: 0 of 3 runs with no rule, 0 of 3 with a written rule, 3 of 3 with the Stop hook',
   },
   {
     id: 'CH-05', of: '· tool · observability', title: 'Code Visualizer',
@@ -45,7 +51,8 @@ const PROJECT_CHANNELS = [
     stack: ['typescript · react · vite', 'opentelemetry · otlp/http', 'xyflow · dagre'],
     badge: 'ACTIVE',
     repo: 'https://github.com/alitahir6001/visualizer',
-    art: null,
+    art: 'images/visualizer-graph.png', shot: 'center',
+    alt: 'Code Visualizer graph of Pocket Professor: the web app calls the API, which calls Postgres, with a request count on each node',
   },
   {
     id: 'CH-06', of: '· hardware · revival', title: 'ZuneHD Artist Metadata Updater',
@@ -88,8 +95,8 @@ function Projects() {
       <div className="cd-ch-grid" data-reveal>
         {PROJECT_CHANNELS.map((c) => (
           <article className="cd-ch" key={c.id}>
-            <div className="cd-ch-art">
-              {c.art ? <img src={c.art} alt={c.title} /> : <span>—</span>}
+            <div className={'cd-ch-art' + (c.shot ? ' shot ' + c.shot : '')}>
+              {c.art ? <img src={c.art} alt={c.alt || c.title} /> : <span>—</span>}
             </div>
             <div className="cd-ch-body">
               <div className="id">{c.id}<span className="of">{c.of}</span></div>

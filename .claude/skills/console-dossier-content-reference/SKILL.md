@@ -56,6 +56,8 @@ component that renders it.**
   live: 'https://learn.pakfro.dev', // optional — renders "▶ Pilot →"
   repo: 'https://github.com/alitahir6001/<repo>', // optional, public repos only — "▶ Source →"
   art: null,                  // null = "—" placeholder; a URL string renders an <img>
+  alt: 'What the image shows', // set it whenever art is set; falls back to title
+  shot: 'top',                // optional: 'top' | 'center' — screenshot fills the frame, anchored there
 }
 ```
 
@@ -143,7 +145,9 @@ goal.
   change careers"). When PP changes, check all four in one pass.
 - The site has no résumé download (removed 2026-08-11, ADR-0013). Don't link one.
 - A project card's `art` field needs a real image added to `images/` first; without one it
-  stays `null`. PP's FIG.01 (`cd-detail.jsx`) is a dated live-pilot screenshot, so its caption
+  stays `null`. PP's FIG.01 to FIG.03 (`SAMPLE_SHOTS`, `cd-detail.jsx`) are a sample
+  session from a local run with the app's bundled example lesson; keep the note that says so
+  unless they are replaced with a real AI-written session. FIG.04 is a dated live-pilot screenshot, so its caption
   date changes with the image.
 
 ## Provenance and maintenance
