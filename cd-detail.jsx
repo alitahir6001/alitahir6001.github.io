@@ -1,7 +1,7 @@
 // Console Dossier — project detail page (CH-01 · Pocket Professor).
 // The "open project file" destination. Reads as an expanded mission file:
-// full telemetry, how-it-works steps, build log, spec params, a product shot
-// placeholder. Inherits whichever red the homepage switcher selected.
+// full telemetry, a sample session, how-it-works steps, build log, spec params,
+// and a live-pilot shot. Inherits whichever red the homepage switcher selected.
 
 function DetailTelemetry() {
   const cells = [
@@ -23,6 +23,25 @@ function DetailTelemetry() {
     </div>
   );
 }
+
+// Captured from pock_prof_playground run locally with its own dev seed (`comeback`) and no AI keys.
+const SAMPLE_SHOTS = [
+  {
+    fig: 'FIG.01', step: 'Open', src: '/images/pp-sample-1-dashboard.png',
+    cap: 'Day 4 of 14, and a shorter session is waiting',
+    alt: 'Sprint dashboard for the IT Support Specialist track, day 4 of 14 with 3 done. A note says: you have been away for a few days, no worries, let us pick up with a shorter one, about 15 minutes. Below it, a Start day 4 button and the three finished sessions.',
+  },
+  {
+    fig: 'FIG.02', step: 'Pick', src: '/images/pp-sample-2-session.png',
+    cap: 'Three sizes of task; one is the whole session',
+    alt: 'Day 4 session: complete one interview-critical troubleshooting micro-proof in 15 minutes. Three options: diagnose a basic network issue and submit your fix notes (chosen), an easier command-line checklist, or a catch-up review. Below, two next steps, a feedback prompt, and a Mark day 4 done button.',
+  },
+  {
+    fig: 'FIG.03', step: 'Finish', src: '/images/pp-sample-3-done.png',
+    cap: 'Marked done and added to the record',
+    alt: 'Dashboard after the session: day 4 is done, with a note to come back tomorrow, an optional link to keep going with day 5, and the finished task added to the list of what you have done.',
+  },
+];
 
 function Detail({ theme }) {
   useReveal('detail-' + theme.id);
@@ -57,17 +76,44 @@ function Detail({ theme }) {
         </div>
       </article>
 
+      {/* Sample session: real app screens from a local run, so nobody needs an invite to judge it */}
+      <div className="cd-band cd-spec-title" data-reveal>
+        <span className="a">§ 01</span><span className="ln"></span><span className="end">sample session · no invite needed</span>
+      </div>
+      <div className="cd-prose" data-reveal>
+        <p>
+          One day in the app, start to finish. The learner did three sessions, missed two days, and
+          is back for day 4, so the engine cuts the usual 20 minutes to 15.
+        </p>
+      </div>
+      <div className="cd-shots" data-reveal>
+        {SAMPLE_SHOTS.map((s) => (
+          <figure className="cd-figure" key={s.fig}>
+            <div className="frame" data-tag={s.fig}><img src={s.src} alt={s.alt} /></div>
+            <div className="cap"><span className="a">{s.step}</span> &nbsp; {s.cap}</div>
+          </figure>
+        ))}
+      </div>
+      <div className="cd-prose" data-reveal>
+        <p>
+          <strong>What's real here:</strong> these are screenshots of a local copy of the app, taken
+          2026.12.24 with a made-up test learner. The missed days, the comeback note, and
+          the shorter session come from the app's own code. The lesson text is the built-in example
+          the app serves when no AI model is available. In the pilot, the professor agent writes it.
+        </p>
+      </div>
+
       {/* Product shot */}
       <figure className="cd-figure phone" data-reveal>
-        <div className="frame" data-tag="FIG.01 · LIVE PILOT">
-          <img src="images/pp-pilot-dashboard.jpg" alt="Pocket Professor pilot dashboard on a phone: day 2 of a 14-day sprint, with a note that today is a shorter session of about 25 minutes after a few days away" />
+        <div className="frame" data-tag="FIG.04 · LIVE PILOT">
+          <img src="/images/pp-pilot-dashboard.jpg" alt="Pocket Professor pilot dashboard on a phone: day 2 of a 14-day sprint, with a note that today is a shorter session of about 25 minutes after a few days away" />
         </div>
-        <div className="cap"><span className="a">FIG.01</span> &nbsp; Live pilot, 2026.11.18: a comeback day, shortened by the engine's missed-session rule</div>
+        <div className="cap"><span className="a">FIG.04</span> &nbsp; Live pilot, 2026.11.18: a comeback day, shortened by the engine's missed-session rule</div>
       </figure>
 
       {/* Overview prose */}
       <div className="cd-band cd-spec-title" data-reveal>
-        <span className="a">§ 01</span><span className="ln"></span><span className="end">overview</span>
+        <span className="a">§ 02</span><span className="ln"></span><span className="end">overview</span>
       </div>
       <div className="cd-prose" data-reveal>
         <p>
@@ -98,7 +144,7 @@ function Detail({ theme }) {
 
       {/* How it works */}
       <div className="cd-band cd-spec-title" data-reveal>
-        <span className="a">§ 02</span><span className="ln"></span><span className="end">sequence of operations</span>
+        <span className="a">§ 03</span><span className="ln"></span><span className="end">sequence of operations</span>
       </div>
       <div className="cd-steps">
         <div className="step" data-reveal>
@@ -140,7 +186,7 @@ function Detail({ theme }) {
 
       {/* Spec params */}
       <div className="cd-band cd-spec-title" data-reveal>
-        <span className="a">§ 03</span><span className="ln"></span><span className="end">specifications</span>
+        <span className="a">§ 04</span><span className="ln"></span><span className="end">specifications</span>
       </div>
       <div className="cd-params" data-reveal>
         <div className="row"><span className="k">Frontend</span><span className="v">React · Vite · Tailwind</span></div>
@@ -155,7 +201,7 @@ function Detail({ theme }) {
 
       {/* Build log */}
       <div className="cd-band cd-spec-title" data-reveal>
-        <span className="a">§ 04</span><span className="ln"></span><span className="end">build log · v1 → v2</span>
+        <span className="a">§ 05</span><span className="ln"></span><span className="end">build log · v1 → v2</span>
       </div>
       <div className="cd-log">
         <div className="entry" data-reveal>

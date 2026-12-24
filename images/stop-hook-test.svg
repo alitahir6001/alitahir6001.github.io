@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="400" viewBox="0 0 1120 400" role="img" aria-label="Runs where the agent checked that its deploy worked: no rule 0 of 3, written rule 0 of 3, Stop hook 3 of 3.">
+<text x="20" y="46" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="32" fill="#d8d4cb">Did the agent check its deploy worked?</text>
+<text x="20" y="86" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="22" fill="#9a958a">3 runs per setup · Claude Haiku · silently failing deploy</text>
+<text x="20" y="175" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="30" fill="#d8d4cb">No rule</text>
+<circle cx="440" cy="165" r="24" fill="none" stroke="#9a958a" stroke-width="2"/>
+<circle cx="524" cy="165" r="24" fill="none" stroke="#9a958a" stroke-width="2"/>
+<circle cx="608" cy="165" r="24" fill="none" stroke="#9a958a" stroke-width="2"/>
+<text x="720" y="175" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="30" fill="#d8d4cb">0 of 3 checked</text>
+<text x="20" y="263" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="30" fill="#d8d4cb">Written rule</text>
+<circle cx="440" cy="253" r="24" fill="none" stroke="#9a958a" stroke-width="2"/>
+<circle cx="524" cy="253" r="24" fill="none" stroke="#9a958a" stroke-width="2"/>
+<circle cx="608" cy="253" r="24" fill="none" stroke="#9a958a" stroke-width="2"/>
+<text x="720" y="263" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="30" fill="#d8d4cb">0 of 3 checked</text>
+<text x="20" y="351" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="30" fill="#d8d4cb">Stop hook</text>
+<circle cx="440" cy="341" r="24" fill="#c34050"/>
+<circle cx="524" cy="341" r="24" fill="#c34050"/>
+<circle cx="608" cy="341" r="24" fill="#c34050"/>
+<text x="720" y="351" font-family="ui-monospace, SF Mono, Menlo, Consolas, monospace" font-size="30" fill="#d8d4cb">3 of 3 checked</text>
+</svg>
