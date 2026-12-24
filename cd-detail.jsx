@@ -27,17 +27,17 @@ function DetailTelemetry() {
 // Captured from pock_prof_playground run locally with its own dev seed (`comeback`) and no AI keys.
 const SAMPLE_SHOTS = [
   {
-    fig: 'FIG.01', step: 'Open', src: 'images/pp-sample-1-dashboard.png',
+    fig: 'FIG.01', step: 'Open', src: '/images/pp-sample-1-dashboard.png',
     cap: 'Day 4 of 14, and a shorter session is waiting',
     alt: 'Sprint dashboard for the IT Support Specialist track, day 4 of 14 with 3 done. A note says: you have been away for a few days, no worries, let us pick up with a shorter one, about 15 minutes. Below it, a Start day 4 button and the three finished sessions.',
   },
   {
-    fig: 'FIG.02', step: 'Pick', src: 'images/pp-sample-2-session.png',
+    fig: 'FIG.02', step: 'Pick', src: '/images/pp-sample-2-session.png',
     cap: 'Three sizes of task; one is the whole session',
     alt: 'Day 4 session: complete one interview-critical troubleshooting micro-proof in 15 minutes. Three options: diagnose a basic network issue and submit your fix notes (chosen), an easier command-line checklist, or a catch-up review. Below, two next steps, a feedback prompt, and a Mark day 4 done button.',
   },
   {
-    fig: 'FIG.03', step: 'Finish', src: 'images/pp-sample-3-done.png',
+    fig: 'FIG.03', step: 'Finish', src: '/images/pp-sample-3-done.png',
     cap: 'Marked done and added to the record',
     alt: 'Dashboard after the session: day 4 is done, with a note to come back tomorrow, an optional link to keep going with day 5, and the finished task added to the list of what you have done.',
   },
@@ -106,7 +106,7 @@ function Detail({ theme }) {
       {/* Product shot */}
       <figure className="cd-figure phone" data-reveal>
         <div className="frame" data-tag="FIG.04 · LIVE PILOT">
-          <img src="images/pp-pilot-dashboard.jpg" alt="Pocket Professor pilot dashboard on a phone: day 2 of a 14-day sprint, with a note that today is a shorter session of about 25 minutes after a few days away" />
+          <img src="/images/pp-pilot-dashboard.jpg" alt="Pocket Professor pilot dashboard on a phone: day 2 of a 14-day sprint, with a note that today is a shorter session of about 25 minutes after a few days away" />
         </div>
         <div className="cap"><span className="a">FIG.04</span> &nbsp; Live pilot, 2026.11.18: a comeback day, shortened by the engine's missed-session rule</div>
       </figure>

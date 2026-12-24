@@ -15,7 +15,7 @@ const PROJECT_CHANNELS = [
     live: 'https://learn.pakfro.dev',
     // the v2 repo is incomplete — point at the playground, which is public and runnable
     repo: 'https://github.com/alitahir6001/pock_prof_playground',
-    art: 'images/pp-card.png', shot: 'top',
+    art: '/images/pp-card.png', shot: 'top',
     alt: 'Two Pocket Professor screens: a sprint dashboard on day 4 of 14, and that day\'s session with a note that it is a shorter one after a few days away',
   },
   {
@@ -24,7 +24,7 @@ const PROJECT_CHANNELS = [
     stack: ['python 3.11 · uv', 'demucs · pytorch', 'pedalboard · pyloudnorm · ffmpeg'],
     badge: 'ACTIVE',
     repo: 'https://github.com/alitahir6001/gain-of-thrones',
-    art: 'images/gain-of-thrones-loudness.svg',
+    art: '/images/gain-of-thrones-loudness.svg',
   },
   {
     id: 'CH-03', of: '· tool · agent harness', title: 'The Advisor',
@@ -32,7 +32,7 @@ const PROJECT_CHANNELS = [
     stack: ['python · mcp · stdio json-rpc', 'claude code plugin', 'anthropic · gemini · openai'],
     badge: 'SHIPPED',
     repo: 'https://github.com/alitahir6001/the-advisor',
-    art: 'images/advisor-loop.svg',
+    art: '/images/advisor-loop.svg',
     alt: 'Your task goes to a cheaper workhorse model, which sends a question and context to a stronger advisor model on any provider and gets advice back',
   },
   {
@@ -42,7 +42,7 @@ const PROJECT_CHANNELS = [
     badge: 'ACTIVE',
     repo: 'https://github.com/alitahir6001/harness',
     // data: harness/experiments/stop-gate-test/RESULT.md (2026-10-31, n=3 per arm)
-    art: 'images/stop-hook-test.svg',
+    art: '/images/stop-hook-test.svg',
     alt: 'Test of whether an agent checked that its deploy worked: 0 of 3 runs with no rule, 0 of 3 with a written rule, 3 of 3 with the Stop hook',
   },
   {
@@ -51,7 +51,7 @@ const PROJECT_CHANNELS = [
     stack: ['typescript · react · vite', 'opentelemetry · otlp/http', 'xyflow · dagre'],
     badge: 'ACTIVE',
     repo: 'https://github.com/alitahir6001/visualizer',
-    art: 'images/visualizer-graph.png', shot: 'center',
+    art: '/images/visualizer-graph.png', shot: 'center',
     alt: 'Code Visualizer graph of Pocket Professor: the web app calls the API, which calls Postgres, with a request count on each node',
   },
   {
@@ -60,7 +60,7 @@ const PROJECT_CHANNELS = [
     stack: ['.net 8 · c# · p/invoke', 'macos iokit · win winusb · linux libusb', 'musicbrainz'],
     badge: 'ACTIVE',
     repo: 'https://github.com/alitahir6001/zune-artist-updater',
-    art: 'images/zune-hd-logo.svg',
+    art: '/images/zune-hd-logo.svg',
   },
   {
     id: 'CH-07', of: '· archive · tinkering', title: 'Hardware & IoT',
