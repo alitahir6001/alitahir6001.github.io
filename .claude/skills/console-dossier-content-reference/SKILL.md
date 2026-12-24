@@ -32,7 +32,7 @@ component that renders it.**
 
 | Route | File | Content shape |
 |---|---|---|
-| `#/` | `cd-home.jsx` | `HOME_CHANNELS` array (one row per page) + an inline JSX greeting |
+| `#/` | `cd-home.jsx` | `HOME_CHANNELS` array (one row per page) + an inline JSX opening (role, current job, proof, contact link) |
 | `#/projects` | `cd-projects.jsx` | `PROJECT_CHANNELS` array |
 | `#/field-notes`, `#/field-notes/<slug>` | `cd-fieldnotes.jsx` | `FIELD_NOTES` array |
 | `#/trajectory` | `cd-trajectory.jsx` | `TRAJ_ROLES` + `TRAJ_SKILLS` arrays |
@@ -138,8 +138,8 @@ goal.
 ## Consistency traps
 
 - **Pocket Professor is described in four places** — the CH-01 card (`cd-projects.jsx`), the
-  detail page (`cd-detail.jsx`), About §03 (`cd-about.jsx`), and the Projects blurb on home
-  (`cd-home.jsx`). The first three name the same audience ("motivated autodidacts who want to
+  detail page (`cd-detail.jsx`), About §03 (`cd-about.jsx`), and home
+  (`cd-home.jsx`: the opening and the Projects blurb). The first three name the same audience ("motivated autodidacts who want to
   change careers"). When PP changes, check all four in one pass.
 - The site has no résumé download (removed 2026-08-11, ADR-0013). Don't link one.
 - A project card's `art` field needs a real image added to `images/` first; without one it

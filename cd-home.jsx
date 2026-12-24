@@ -1,6 +1,6 @@
-// Console Dossier — homepage. A directory, not a pitch: a short greeting, then
-// one routed channel per page. Project content lives on Projects now, not here —
-// the index's job is to send people to the right page fast.
+// Console Dossier — homepage. The opening answers a hiring manager's first questions (role
+// wanted, current job, proof, how to reach me) on one screen; below it, one routed channel
+// per page. Project detail lives on Projects, not here.
 
 // Field Notes is filtered out when SHOW_FIELD_NOTES is false; channel numbers
 // come from position, so the list renumbers itself.
@@ -38,15 +38,22 @@ function Home({ theme }) {
     <div className="cd-wrap">
       <StatusBar station="GROUND STATION" cur="index" />
 
-      <section className="cd-operator">
-        <div className="k" data-reveal>— Operator</div>
+      <section className="cd-operator opening">
+        <div className="k" data-reveal>— Software engineer · 5 years</div>
         <h1 className="id" data-reveal>Hi, I'm Ali</h1>
         <p className="stmt" data-reveal>
-          I'm a research nerd who likes to <strong>make stuff.</strong>
+          I'm a research nerd who likes to make stuff, and I'm open to <strong>AI engineering</strong> roles.
         </p>
         <p className="stmt sub" data-reveal>
-          Five years shipping production software — the last two with LLMs in the loop.
+          I'm a Systems Developer at IDEA, where I co-built an <a href="#/trajectory">MCP server</a> that
+          two dev teams use. Before that, I worked on GE's single sign-on for 80,000+ people. On my own
+          time I'm building <a href="#/pocket-professor">Pocket Professor</a>, a learning platform with
+          three AI agents, now an invite-only pilot.
         </p>
+        <div className="cd-cta" data-reveal>
+          <a className="primary" href="mailto:ali@pakfro.dev"><span>Email me</span><span className="ar">→</span></a>
+          <a href="#/projects"><span>Projects</span><span className="ar">→</span></a>
+        </div>
       </section>
 
       <div className="cd-band" data-reveal>
