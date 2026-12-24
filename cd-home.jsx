@@ -1,6 +1,5 @@
-// Console Dossier — homepage. The opening answers a hiring manager's first questions (role
-// wanted, current job, proof, how to reach me) on one screen; below it, one routed channel
-// per page. Project detail lives on Projects, not here.
+// Console Dossier — homepage. The opening says what I build, where I've done it and how to
+// reach me on one screen; below it, one routed channel per page. Project detail lives on Projects, not here.
 
 // Field Notes is filtered out when SHOW_FIELD_NOTES is false; channel numbers
 // come from position, so the list renumbers itself.
@@ -42,7 +41,7 @@ function Home({ theme }) {
         <div className="k" data-reveal>— Software engineer · 5 years</div>
         <h1 className="id" data-reveal>Hi, I'm Ali</h1>
         <p className="stmt" data-reveal>
-          I'm a research nerd who likes to make stuff, and I'm open to <strong>AI engineering</strong> roles.
+          I'm a research nerd who likes to make stuff. Lately that's <strong>AI agents and the tools around them.</strong>
         </p>
         <p className="stmt sub" data-reveal>
           I'm a Systems Developer at IDEA, where I co-built an <a href="#/trajectory">MCP server</a> that

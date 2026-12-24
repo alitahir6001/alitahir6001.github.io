@@ -32,7 +32,7 @@ component that renders it.**
 
 | Route | File | Content shape |
 |---|---|---|
-| `#/` | `cd-home.jsx` | `HOME_CHANNELS` array (one row per page) + an inline JSX opening (role, current job, proof, contact link) |
+| `#/` | `cd-home.jsx` | `HOME_CHANNELS` array (one row per page) + an inline JSX opening (what I build, proof, contact link) |
 | `#/projects` | `cd-projects.jsx` | `PROJECT_CHANNELS` array |
 | `#/field-notes`, `#/field-notes/<slug>` | `cd-fieldnotes.jsx` | `FIELD_NOTES` array |
 | `#/trajectory` | `cd-trajectory.jsx` | `TRAJ_ROLES` + `TRAJ_SKILLS` arrays |

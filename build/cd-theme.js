@@ -83,7 +83,7 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
       .cd-operator .stmt.sub { font-size: calc(15px * var(--prose-scale)); line-height: 1.9; color: var(--paper-3); }
       .cd-operator .open { color: var(--accent-ink); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; }
 
-      /* home opening \u2014 tighter than the detail hero so the role, the proof and the contact
+      /* home opening \u2014 tighter than the detail hero so the intro, the proof and the contact
          link all land on the first screen, down to 375x667 */
       .cd-operator.opening { padding: 64px 0 0; }
       .cd-operator.opening .k { margin-bottom: 20px; }
