@@ -1,4 +1,4 @@
-// Console Dossier — About (#/about). Personnel file: Ali's real bio narrative set in
+// Console Dossier — About (/about/). Personnel file: Ali's real bio narrative set in
 // the dossier vocabulary. Two framed figures (childhood in Rock Creek Park; the
 // v2 Pocket Professor comeback code), a pull quote, and a pointer to the full record.
 // The research record lives on Trajectory; §04 names it here so the "researcher" claim
@@ -29,7 +29,7 @@ function About() {
       <div className="cd-prose" data-reveal style={{ maxWidth: 'none' }}>
         <figure className="cd-figure right" data-reveal>
           <div className="frame" data-tag="FIG.A · 1991">
-            <img src="images/tahir-siblings-at-rockcreek-park.png" alt="Ali Tahir and siblings, Rock Creek Park, c. 1991" />
+            <img src="/images/tahir-siblings-at-rockcreek-park.png" alt="Ali Tahir and siblings, Rock Creek Park, c. 1991" />
           </div>
           <div className="cap"><span className="a">FIG.A</span> &nbsp; Rock Creek Park, autumn c.1991 — Washington, D.C.</div>
         </figure>
@@ -68,7 +68,7 @@ function About() {
 
       <figure className="cd-figure" data-reveal>
         <div className="frame" data-tag="FIG.B · BACKEND">
-          <img src="images/pp-v2-comeback-code.png" alt="Pocket Professor v2 TypeScript: evaluateComeback, which calls the deterministic adaptation engine after two or more missed days" />
+          <img src="/images/pp-v2-comeback-code.png" alt="Pocket Professor v2 TypeScript: evaluateComeback, which calls the deterministic adaptation engine after two or more missed days" />
         </div>
         <div className="cap"><span className="a">FIG.B</span> &nbsp; The v2 comeback check: the deterministic engine sets how much shorter a session gets</div>
       </figure>
@@ -118,7 +118,7 @@ function About() {
           conversational Spanish.
         </p>
         <div className="cd-cta one">
-          <a href="#/trajectory"><span>▶  Trajectory</span><span className="ar">→</span></a>
+          <a href="/trajectory/"><span>▶  Trajectory</span><span className="ar">→</span></a>
         </div>
       </div>
 

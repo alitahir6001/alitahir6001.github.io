@@ -1,4 +1,4 @@
-// Console Dossier — Projects (#/projects). Channel catalog: Pocket Professor, the agent
+// Console Dossier — Projects (/projects/). Channel catalog: Pocket Professor, the agent
 // tooling, side builds, and hardware work. Data-driven — add a channel by adding an entry
 // to PROJECT_CHANNELS. art: null = placeholder; swap in a URL string to show an image, with
 // alt describing it. shot: 'top' | 'center' = screenshot that fills the
@@ -11,7 +11,7 @@ const PROJECT_CHANNELS = [
     body: 'An adaptive learning platform for motivated autodidacts who want to change careers — a problem informed by 15 years of my own service-industry work. V2 is live as an invite-only pilot, with me as the first user: onboarding, a daily professor session that reads each learner\'s history, and email reminders, with every agent response schema-validated before a learner sees it. A deterministic adaptation engine with an audit trail is built; one of its five rules, a shorter session after missed days, is live.',
     stack: ['node · fastify · ts', 'react · vite · tailwind', 'postgres · node:test'],
     badge: 'PILOT', badgeCls: 'warn',
-    href: '#/pocket-professor',
+    href: '/pocket-professor/',
     live: 'https://learn.pakfro.dev',
     // the v2 repo is incomplete — point at the playground, which is public and runnable
     repo: 'https://github.com/alitahir6001/pock_prof_playground',

@@ -8,7 +8,8 @@ originally described is gone — nothing is transpiled at runtime any more.
 Each source file is compiled **per-file, not bundled**, keeping the global-scope architecture:
 
 ```
-cd-*.jsx  →  build/cd-*.js        (esbuild, one output per input)
+cd-*.jsx  →  build/cd-*.js                        (esbuild, one output per input)
+build/*.js + _template.html  →  <page>/index.html  (prerender.mjs, one per ROUTES entry)
 ```
 
 ```bash
@@ -22,7 +23,7 @@ Three things make this work, and all three are load-bearing:
   Edit a `.jsx`, rebuild, commit both — or the live site runs stale JS.
 - **No `--bundle` flag.** The files share state through `window.*` globals, not imports. Bundling
   them would break that.
-- **Script order in `index.html` is load-bearing.** `tweaks-panel` + `cd-theme` first, `cd-app`
+- **Script order in `_template.html` is load-bearing.** `tweaks-panel` + `cd-theme` first, `cd-app`
   last. See the architecture-contract skill.
 
 React 18.3.1 is vendored in `vendor/` and served from this origin — not a CDN.

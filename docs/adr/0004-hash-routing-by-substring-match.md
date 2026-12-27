@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by ADR-0018
 date: 2026-06-02
 ---
 # Route with the URL hash, matched by substring, without a router library

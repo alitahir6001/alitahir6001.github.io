@@ -50,7 +50,7 @@ function Detail({ theme }) {
       <StatusBar station="PROJECT FILE" cur="projects" />
 
       <div className="cd-back" data-reveal>
-        <a href="#/"><span className="a">←</span> INDEX</a> &nbsp;/&nbsp; CH-01 · POCKET PROFESSOR
+        <a href="/"><span className="a">←</span> INDEX</a> &nbsp;/&nbsp; CH-01 · POCKET PROFESSOR
       </div>
 
       {/* Header — airy */}
