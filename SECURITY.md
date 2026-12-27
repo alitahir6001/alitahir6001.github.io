@@ -10,7 +10,7 @@ Found something? Email **ali@pakfro.dev**. There is no bounty; I'll just fix it.
 
 ## What's actually enforced
 
-Delivered as `<meta>` tags in `index.html` (see the constraint below):
+Delivered as `<meta>` tags in `_template.html`, so on every page (see the constraint below):
 
 - **CSP** — `default-src 'self'`, `script-src 'self'`, `object-src 'none'`, `base-uri 'self'`,
   `connect-src 'self'`, `upgrade-insecure-requests`.

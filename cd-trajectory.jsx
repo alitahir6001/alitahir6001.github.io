@@ -1,4 +1,4 @@
-// Console Dossier — Trajectory (#/trajectory). Career record from the résumé.
+// Console Dossier — Trajectory (/trajectory/). Career record from the résumé.
 // §01 capabilities, §02 research, §03 experience, §04 education, §05 a pointer to
 // the Projects page. Research sits above the employment record on purpose — it is
 // where the trajectory starts, and it was previously one small row near the bottom.
@@ -188,7 +188,7 @@ function Trajectory() {
           with a link to their source.
         </p>
         <div className="cd-cta one">
-          <a href="#/projects"><span>▶  Projects</span><span className="ar">→</span></a>
+          <a href="/projects/"><span>▶  Projects</span><span className="ar">→</span></a>
         </div>
       </div>
 

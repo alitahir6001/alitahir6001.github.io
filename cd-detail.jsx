@@ -31,7 +31,7 @@ function Detail({ theme }) {
       <StatusBar station="PROJECT FILE" cur="projects" />
 
       <div className="cd-back" data-reveal>
-        <a href="#/"><span className="a">←</span> INDEX</a> &nbsp;/&nbsp; CH-01 · POCKET PROFESSOR
+        <a href="/"><span className="a">←</span> INDEX</a> &nbsp;/&nbsp; CH-01 · POCKET PROFESSOR
       </div>
 
       {/* Header — airy */}
@@ -60,7 +60,7 @@ function Detail({ theme }) {
       {/* Product shot */}
       <figure className="cd-figure phone" data-reveal>
         <div className="frame" data-tag="FIG.01 · LIVE PILOT">
-          <img src="images/pp-pilot-dashboard.jpg" alt="Pocket Professor pilot dashboard on a phone: day 2 of a 14-day sprint, with a note that today is a shorter session of about 25 minutes after a few days away" />
+          <img src="/images/pp-pilot-dashboard.jpg" alt="Pocket Professor pilot dashboard on a phone: day 2 of a 14-day sprint, with a note that today is a shorter session of about 25 minutes after a few days away" />
         </div>
         <div className="cap"><span className="a">FIG.01</span> &nbsp; Live pilot, 2026.11.18: a comeback day, shortened by the engine's missed-session rule</div>
       </figure>

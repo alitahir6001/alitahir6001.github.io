@@ -43,9 +43,11 @@ function useReveal(dep) {
   }, [dep]);
 }
 
+// Raw HTML because the prerender would otherwise escape the quotes in the CSS, which
+// breaks every quoted font name and content: rule when JS is off.
 function GlobalStyle() {
   return (
-    <style>{`
+    <style dangerouslySetInnerHTML={{ __html: `
       :root { color-scheme: dark; }
       html { scroll-behavior: smooth; }
       body { margin: 0; }
@@ -341,7 +343,7 @@ function GlobalStyle() {
       .cd-post .right .badge { display: inline-block; padding: 4px 12px; border: 1px solid var(--rule-2); margin-top: 12px; color: var(--paper-2); }
       .cd-post .right .badge.draft { color: var(--accent-ink); border-color: var(--accent-ink); }
 
-      /* ---- contact rows (hire) ---- */
+      /* ---- contact rows ---- */
       .cd-contact { margin-top: var(--sp-band); }
       .cd-contact a, .cd-contact .row { display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--paper); }
       .cd-contact .row:first-child, .cd-contact a:first-child { border-top: 1px solid var(--rule); }
@@ -381,31 +383,41 @@ function GlobalStyle() {
         .cd-figure.right { float: none; width: 100%; margin-left: 0; }
         .cd-contact a, .cd-contact .row { grid-template-columns: 1fr; gap: 6px; }
       }
-    `}</style>
+    ` }} />
   );
 }
 
 // Field Notes is hidden until there is more than one post. Flip to true to bring
-// back the nav entry, the home channel, and the #/field-notes route in one move —
-// cd-fieldnotes.jsx stays built and loaded, nothing else needs touching.
+// back the nav entry, the home channel, and the /field-notes/ pages in one move
+// (rebuild after flipping) — cd-fieldnotes.jsx stays built and loaded, nothing else needs touching.
 const SHOW_FIELD_NOTES = false;
 
 const CD_NAV = [
-  { key: 'index', label: 'Index', href: '#/' },
-  { key: 'projects', label: 'Projects', href: '#/projects' },
-  { key: 'notes', label: 'Field Notes', href: '#/field-notes', gated: !SHOW_FIELD_NOTES },
-  { key: 'trajectory', label: 'Trajectory', href: '#/trajectory' },
-  { key: 'about', label: 'About', href: '#/about' },
-  { key: 'hire', label: 'Hit me up', href: '#/hire' },
+  { key: 'index', label: 'Index', href: '/' },
+  { key: 'projects', label: 'Projects', href: '/projects/' },
+  { key: 'notes', label: 'Field Notes', href: '/field-notes/', gated: !SHOW_FIELD_NOTES },
+  { key: 'trajectory', label: 'Trajectory', href: '/trajectory/' },
+  { key: 'about', label: 'About', href: '/about/' },
+  { key: 'contact', label: 'Hit me up', href: '/contact/' },
 ].filter((n) => !n.gated);
 
 // Live clock — UTC on top, the viewer's local time (with timezone) right below.
 function StatusClock() {
-  const [now, setNow] = React.useState(() => new Date());
+  // No time while prerendering: a build-time clock would be wrong, and would change
+  // the committed HTML on every build.
+  const [now, setNow] = React.useState(() => (typeof document === 'undefined' ? null : new Date()));
   React.useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
+  if (!now) {
+    return (
+      <div className="stamp clock">
+        <div><span className="z">UTC</span><span className="v">--:--:--</span></div>
+        <div><span className="z lo">LOCAL</span><span className="v">--:--:--</span></div>
+      </div>
+    );
+  }
   const iso = now.toISOString();
   const utcTime = iso.slice(11, 19);
   const utcDate = iso.slice(0, 10).replace(/-/g, '.');
