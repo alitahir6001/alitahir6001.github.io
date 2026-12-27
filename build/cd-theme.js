@@ -1,4 +1,4 @@
-const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":"#d8d4cb","--paper-2":"#9a958a","--paper-3":"#5b574f","--paper-4":"#2c2a26","--rule":"#1a1a1e","--rule-2":"#232227","--accent":"#a32733","--accent-deep":"#5b1820","--accent-ink":"#c34050"}};function useReveal(e){React.useEffect(()=>{let a=0;const r=()=>{const o=window.innerHeight||800;document.querySelectorAll("[data-reveal]:not(.is-in)").forEach(n=>{n.getBoundingClientRect().top<o*.92&&n.classList.add("is-in")})},t=()=>{cancelAnimationFrame(a),a=requestAnimationFrame(r)};r();const p=setTimeout(r,60),c=setTimeout(r,320);return window.addEventListener("scroll",t,{passive:!0}),window.addEventListener("resize",t),()=>{window.removeEventListener("scroll",t),window.removeEventListener("resize",t),clearTimeout(p),clearTimeout(c),cancelAnimationFrame(a)}},[e])}function GlobalStyle(){return React.createElement("style",null,`
+const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":"#d8d4cb","--paper-2":"#b0aa9e","--paper-3":"#8a857b","--paper-4":"#2c2a26","--rule":"#1a1a1e","--rule-2":"#232227","--rule-3":"#5b574f","--accent":"#a32733","--accent-deep":"#5b1820","--accent-ink":"#d65a69"}};function useReveal(e){React.useEffect(()=>{let a=0;const r=()=>{const o=window.innerHeight||800;document.querySelectorAll("[data-reveal]:not(.is-in)").forEach(c=>{c.getBoundingClientRect().top<o*.92&&c.classList.add("is-in")})},t=()=>{cancelAnimationFrame(a),a=requestAnimationFrame(r)};r();const p=setTimeout(r,60),n=setTimeout(r,320);return window.addEventListener("scroll",t,{passive:!0}),window.addEventListener("resize",t),()=>{window.removeEventListener("scroll",t),window.removeEventListener("resize",t),clearTimeout(p),clearTimeout(n),cancelAnimationFrame(a)}},[e])}function GlobalStyle(){return React.createElement("style",null,`
       :root { color-scheme: dark; }
       html { scroll-behavior: smooth; }
       body { margin: 0; }
@@ -63,7 +63,7 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
       .cd-status .clock .lo { color: var(--accent-ink); }
 
       .cd-rule { height: 0; border-top: 1px solid var(--rule-2); margin: 0; }
-      .cd[data-frame="stamp"] .cd-rule.thick { border-top: 4px double var(--paper-3); }
+      .cd[data-frame="stamp"] .cd-rule.thick { border-top: 4px double var(--rule-3); }
 
       .cd-nav { padding: 16px 0; display: flex; gap: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--paper-3); border-bottom: 1px solid var(--rule-2); flex-wrap: wrap; row-gap: 8px; }
       .cd-nav .lbl { padding-right: 16px; border-right: 1px solid var(--rule-2); margin-right: 16px; }
@@ -82,6 +82,16 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
       .cd-operator .stmt .a { color: var(--accent-ink); }
       .cd-operator .stmt.sub { font-size: calc(15px * var(--prose-scale)); line-height: 1.9; color: var(--paper-3); }
       .cd-operator .open { color: var(--accent-ink); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; }
+
+      /* home opening \u2014 tighter than the detail hero so the intro, the proof and the contact
+         link all land on the first screen, down to 375x667 */
+      .cd-operator.opening { padding: 64px 0 0; }
+      .cd-operator.opening .k { margin-bottom: 20px; }
+      .cd-operator.opening .id { margin-bottom: 16px; line-height: 1.3; }
+      .cd-operator.opening .stmt { line-height: 1.5; max-width: 34ch; margin-bottom: 20px; }
+      .cd-operator.opening .stmt.sub { font-size: calc(15px * var(--prose-scale)); line-height: 1.7; max-width: 58ch; margin-bottom: 0; color: var(--paper-2); }
+      .cd-operator.opening .stmt a { color: var(--accent-ink); text-underline-offset: 3px; }
+      .cd-operator.opening .cd-cta { margin-top: 32px; max-width: 480px; }
 
       /* section band */
       .cd-band { margin-top: var(--sp-section); display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; padding: 0 0 4px; color: var(--paper); }
@@ -127,7 +137,7 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
       /* projects \u2014 2\xD72 card grid */
       .cd-ch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); }
       .cd-ch { display: flex; flex-direction: column; background: var(--bg); }
-      .cd-ch-art { height: 180px; background: var(--bg-2); display: flex; align-items: center; justify-content: center; color: var(--paper-4); font-size: 22px; overflow: hidden; }
+      .cd-ch-art { height: 180px; background: var(--bg-2); display: flex; align-items: center; justify-content: center; color: var(--paper-3); font-size: 22px; overflow: hidden; }
       .cd-ch-art img { width: 100%; height: 100%; object-fit: contain; padding: 18px; box-sizing: border-box; }
       .cd-ch-body { padding: 24px 28px 28px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
       .cd-ch .id { color: var(--accent-ink); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
@@ -165,7 +175,7 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
 
       /* foot */
       .cd-foot { margin-top: var(--sp-section); padding: 26px 0 96px; border-top: 1px solid var(--rule-2); display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: baseline; color: var(--paper-3); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; }
-      .cd[data-frame="stamp"] .cd-foot { border-top: 4px double var(--paper-3); }
+      .cd[data-frame="stamp"] .cd-foot { border-top: 4px double var(--rule-3); }
       .cd-foot .left { color: var(--accent-ink); }
       .cd-foot .links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
       .cd-foot .links a { color: var(--paper-2); text-decoration: none; }
@@ -307,6 +317,13 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
         .cd-operator { padding: 88px 0 64px; }
         .cd-operator .stmt { font-size: calc(19px * var(--prose-scale)); }
         .cd-cta { flex-direction: column; }
+        .cd-operator.opening { padding-top: 24px; }
+        .cd-operator.opening .k { margin-bottom: 10px; letter-spacing: .18em; }
+        .cd-operator.opening .id { margin-bottom: 8px; }
+        .cd-operator.opening .stmt { font-size: calc(17px * var(--prose-scale)); line-height: 1.4; margin-bottom: 12px; }
+        .cd-operator.opening .stmt.sub { font-size: calc(13px * var(--prose-scale)); line-height: 1.5; }
+        .cd-operator.opening .cd-cta { flex-direction: row; gap: 10px; margin-top: 18px; }
+        .cd-operator.opening .cd-cta a { padding: 14px 12px; letter-spacing: .1em; }
         .cd-params { grid-template-columns: 1fr; column-gap: 0; }
         .cd-steps .step, .cd-log .entry { grid-template-columns: 1fr; gap: 12px; }
         .cd-intro h1 { font-size: 32px; }
@@ -317,4 +334,4 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
         .cd-figure.right { float: none; width: 100%; margin-left: 0; }
         .cd-contact a, .cd-contact .row { grid-template-columns: 1fr; gap: 6px; }
       }
-    `)}const SHOW_FIELD_NOTES=!1,CD_NAV=[{key:"index",label:"Index",href:"#/"},{key:"projects",label:"Projects",href:"#/projects"},{key:"notes",label:"Field Notes",href:"#/field-notes",gated:!SHOW_FIELD_NOTES},{key:"trajectory",label:"Trajectory",href:"#/trajectory"},{key:"about",label:"About",href:"#/about"},{key:"hire",label:"Hit me up",href:"#/hire"}].filter(e=>!e.gated);function StatusClock(){const[e,a]=React.useState(()=>new Date);React.useEffect(()=>{const s=setInterval(()=>a(new Date),1e3);return()=>clearInterval(s)},[]);const r=e.toISOString(),t=r.slice(11,19),p=r.slice(0,10).replace(/-/g,"."),c=e.toLocaleTimeString("en-US",{hour12:!1,timeZoneName:"short"}),o=c.match(/^(\d{1,2}:\d{2}:\d{2})\s+(.+)$/),n=o?o[1].padStart(8,"0"):c,i=o?o[2]:"LOCAL",l=e.getFullYear()+"."+String(e.getMonth()+1).padStart(2,"0")+"."+String(e.getDate()).padStart(2,"0");return React.createElement("div",{className:"stamp clock"},React.createElement("div",null,React.createElement("span",{className:"z"},"UTC"),React.createElement("span",{className:"v"},t)," \xB7 ",p),React.createElement("div",null,React.createElement("span",{className:"z lo"},i),React.createElement("span",{className:"v"},n)," \xB7 ",l))}function StatusBar({station:e,cur:a}){return React.createElement(React.Fragment,null,React.createElement("div",{className:"cd-status"},React.createElement("div",{className:"station"},e," ",React.createElement("span",{className:"a"},"/")," ALI TAHIR"),React.createElement("div",null),React.createElement(StatusClock,null)),React.createElement("div",{className:"cd-rule thick"}),React.createElement("nav",{className:"cd-nav"},React.createElement("span",{className:"lbl"},"CHANNELS"),CD_NAV.map(r=>React.createElement("a",{key:r.key,className:a===r.key?"cur":"",href:r.href},r.label))))}function Foot({left:e,ack:a}){return React.createElement("div",{className:"cd-foot"},React.createElement("div",{className:"left"},e),React.createElement("div",{className:"links"},React.createElement("a",{href:"mailto:ali@pakfro.dev"},"ali@pakfro.dev"),React.createElement("a",{href:"https://github.com/alitahir6001",target:"_blank",rel:"noopener noreferrer"},"github"),React.createElement("a",{href:"https://linkedin.com/in/ali-t-06748432",target:"_blank",rel:"noopener noreferrer"},"linkedin")),React.createElement("div",{className:"right"},a))}Object.assign(window,{OXBLOOD,useReveal,GlobalStyle,StatusBar,Foot});
+    `)}const SHOW_FIELD_NOTES=!1,CD_NAV=[{key:"index",label:"Index",href:"#/"},{key:"projects",label:"Projects",href:"#/projects"},{key:"notes",label:"Field Notes",href:"#/field-notes",gated:!SHOW_FIELD_NOTES},{key:"trajectory",label:"Trajectory",href:"#/trajectory"},{key:"about",label:"About",href:"#/about"},{key:"hire",label:"Hit me up",href:"#/hire"}].filter(e=>!e.gated);function StatusClock(){const[e,a]=React.useState(()=>new Date);React.useEffect(()=>{const s=setInterval(()=>a(new Date),1e3);return()=>clearInterval(s)},[]);const r=e.toISOString(),t=r.slice(11,19),p=r.slice(0,10).replace(/-/g,"."),n=e.toLocaleTimeString("en-US",{hour12:!1,timeZoneName:"short"}),o=n.match(/^(\d{1,2}:\d{2}:\d{2})\s+(.+)$/),c=o?o[1].padStart(8,"0"):n,i=o?o[2]:"LOCAL",l=e.getFullYear()+"."+String(e.getMonth()+1).padStart(2,"0")+"."+String(e.getDate()).padStart(2,"0");return React.createElement("div",{className:"stamp clock"},React.createElement("div",null,React.createElement("span",{className:"z"},"UTC"),React.createElement("span",{className:"v"},t)," \xB7 ",p),React.createElement("div",null,React.createElement("span",{className:"z lo"},i),React.createElement("span",{className:"v"},c)," \xB7 ",l))}function StatusBar({station:e,cur:a}){return React.createElement(React.Fragment,null,React.createElement("div",{className:"cd-status"},React.createElement("div",{className:"station"},e," ",React.createElement("span",{className:"a"},"/")," ALI TAHIR"),React.createElement("div",null),React.createElement(StatusClock,null)),React.createElement("div",{className:"cd-rule thick"}),React.createElement("nav",{className:"cd-nav"},React.createElement("span",{className:"lbl"},"CHANNELS"),CD_NAV.map(r=>React.createElement("a",{key:r.key,className:a===r.key?"cur":"",href:r.href},r.label))))}function Foot({left:e,ack:a}){return React.createElement("div",{className:"cd-foot"},React.createElement("div",{className:"left"},e),React.createElement("div",{className:"links"},React.createElement("a",{href:"mailto:ali@pakfro.dev"},"ali@pakfro.dev"),React.createElement("a",{href:"https://github.com/alitahir6001",target:"_blank",rel:"noopener noreferrer"},"github"),React.createElement("a",{href:"https://linkedin.com/in/ali-t-06748432",target:"_blank",rel:"noopener noreferrer"},"linkedin")),React.createElement("div",{className:"right"},a))}Object.assign(window,{OXBLOOD,useReveal,GlobalStyle,StatusBar,Foot});
