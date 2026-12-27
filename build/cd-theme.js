@@ -139,6 +139,7 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
       .cd-ch { display: flex; flex-direction: column; background: var(--bg); }
       .cd-ch-art { height: 180px; background: var(--bg-2); display: flex; align-items: center; justify-content: center; color: var(--paper-3); font-size: 22px; overflow: hidden; }
       .cd-ch-art img { width: 100%; height: 100%; object-fit: contain; padding: 18px; box-sizing: border-box; }
+      .cd-ch-art.shot img { object-fit: cover; object-position: center; padding: 0; filter: saturate(.86) contrast(1.02) brightness(.92); }
       .cd-ch-body { padding: 24px 28px 28px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
       .cd-ch .id { color: var(--accent-ink); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
       .cd-ch .id .of { color: var(--paper-3); font-size: 10px; letter-spacing: .1em; }
@@ -255,6 +256,8 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
       .cd-figure .cap .a { color: var(--accent-ink); }
       .cd-figure.right { float: right; width: 42%; margin-left: 40px; }
       .cd-figure.phone { max-width: 380px; margin-left: auto; margin-right: auto; }
+      .cd-ch-art.shot.top img { object-position: top; }
+      .cd-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
 
       /* ---- pull quote ---- */
       .cd-quote { margin: 44px 0; padding: 0 0 0 28px; border-left: 2px solid var(--accent); max-width: 56ch; }
@@ -332,6 +335,7 @@ const OXBLOOD={id:"oxblood",vars:{"--bg":"#08080a","--bg-2":"#0d0d10","--paper":
         .cd-post .right { text-align: left; }
         .cd-skills { grid-template-columns: 1fr; column-gap: 0; }
         .cd-figure.right { float: none; width: 100%; margin-left: 0; }
+        .cd-shots { grid-template-columns: minmax(0, 380px); justify-content: center; gap: 0; }
         .cd-contact a, .cd-contact .row { grid-template-columns: 1fr; gap: 6px; }
       }
     `}})}const SHOW_FIELD_NOTES=!1,CD_NAV=[{key:"index",label:"Index",href:"/"},{key:"projects",label:"Projects",href:"/projects/"},{key:"notes",label:"Field Notes",href:"/field-notes/",gated:!SHOW_FIELD_NOTES},{key:"trajectory",label:"Trajectory",href:"/trajectory/"},{key:"about",label:"About",href:"/about/"},{key:"contact",label:"Hit me up",href:"/contact/"}].filter(e=>!e.gated);function StatusClock(){const[e,r]=React.useState(()=>typeof document=="undefined"?null:new Date);if(React.useEffect(()=>{const s=setInterval(()=>r(new Date),1e3);return()=>clearInterval(s)},[]),!e)return React.createElement("div",{className:"stamp clock"},React.createElement("div",null,React.createElement("span",{className:"z"},"UTC"),React.createElement("span",{className:"v"},"--:--:--")),React.createElement("div",null,React.createElement("span",{className:"z lo"},"LOCAL"),React.createElement("span",{className:"v"},"--:--:--")));const a=e.toISOString(),t=a.slice(11,19),p=a.slice(0,10).replace(/-/g,"."),n=e.toLocaleTimeString("en-US",{hour12:!1,timeZoneName:"short"}),o=n.match(/^(\d{1,2}:\d{2}:\d{2})\s+(.+)$/),c=o?o[1].padStart(8,"0"):n,i=o?o[2]:"LOCAL",l=e.getFullYear()+"."+String(e.getMonth()+1).padStart(2,"0")+"."+String(e.getDate()).padStart(2,"0");return React.createElement("div",{className:"stamp clock"},React.createElement("div",null,React.createElement("span",{className:"z"},"UTC"),React.createElement("span",{className:"v"},t)," \xB7 ",p),React.createElement("div",null,React.createElement("span",{className:"z lo"},i),React.createElement("span",{className:"v"},c)," \xB7 ",l))}function StatusBar({station:e,cur:r}){return React.createElement(React.Fragment,null,React.createElement("div",{className:"cd-status"},React.createElement("div",{className:"station"},e," ",React.createElement("span",{className:"a"},"/")," ALI TAHIR"),React.createElement("div",null),React.createElement(StatusClock,null)),React.createElement("div",{className:"cd-rule thick"}),React.createElement("nav",{className:"cd-nav"},React.createElement("span",{className:"lbl"},"CHANNELS"),CD_NAV.map(a=>React.createElement("a",{key:a.key,className:r===a.key?"cur":"",href:a.href},a.label))))}function Foot({left:e,ack:r}){return React.createElement("div",{className:"cd-foot"},React.createElement("div",{className:"left"},e),React.createElement("div",{className:"links"},React.createElement("a",{href:"mailto:ali@pakfro.dev"},"ali@pakfro.dev"),React.createElement("a",{href:"https://github.com/alitahir6001",target:"_blank",rel:"noopener noreferrer"},"github"),React.createElement("a",{href:"https://linkedin.com/in/ali-t-06748432",target:"_blank",rel:"noopener noreferrer"},"linkedin")),React.createElement("div",{className:"right"},r))}Object.assign(window,{OXBLOOD,useReveal,GlobalStyle,StatusBar,Foot});
