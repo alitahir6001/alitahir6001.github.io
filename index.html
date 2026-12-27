@@ -11,12 +11,12 @@
   <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
   <meta name="robots" content="index, follow">
   <title>Ali Tahir — Console Dossier</title>
-  <meta name="description" content="Ali Tahir — software engineer. Projects and career trajectory, filed as a console dossier.">
+  <meta name="description" content="Ali Tahir — software engineer building AI agents and the tools around them. Projects and career trajectory.">
   <link rel="canonical" href="https://pakfro.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pakfro.dev/">
   <meta property="og:title" content="Ali Tahir — Console Dossier">
-  <meta property="og:description" content="Ali Tahir — software engineer. Projects and career trajectory, filed as a console dossier.">
+  <meta property="og:description" content="Ali Tahir — software engineer building AI agents and the tools around them. Projects and career trajectory.">
   <meta property="og:image" content="https://pakfro.dev/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,8 +24,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://pakfro.dev/images/og.png">
   <meta name="twitter:title" content="Ali Tahir — Console Dossier">
-  <meta name="twitter:description" content="Ali Tahir — software engineer. Projects and career trajectory, filed as a console dossier.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://pakfro.dev/#person","name":"Ali Tahir","url":"https://pakfro.dev/","jobTitle":"Software Engineer","email":"mailto:ali@pakfro.dev","address":{"@type":"PostalAddress","addressLocality":"Richmond","addressRegion":"VA","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Texas at San Antonio"},"knowsLanguage":["English","Urdu","Hindi","Punjabi","Spanish"],"sameAs":["https://github.com/alitahir6001","https://linkedin.com/in/ali-t-06748432"]},{"@type":"ProfilePage","@id":"https://pakfro.dev/","url":"https://pakfro.dev/","name":"Ali Tahir — Console Dossier","description":"Ali Tahir — software engineer. Projects and career trajectory, filed as a console dossier.","author":{"@id":"https://pakfro.dev/#person"},"mainEntity":{"@id":"https://pakfro.dev/#person"}}]}</script>
+  <meta name="twitter:description" content="Ali Tahir — software engineer building AI agents and the tools around them. Projects and career trajectory.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://pakfro.dev/#person","name":"Ali Tahir","url":"https://pakfro.dev/","jobTitle":"Software Engineer","email":"mailto:ali@pakfro.dev","address":{"@type":"PostalAddress","addressLocality":"Richmond","addressRegion":"VA","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Texas at San Antonio"},"knowsLanguage":["English","Urdu","Hindi","Punjabi","Spanish"],"sameAs":["https://github.com/alitahir6001","https://linkedin.com/in/ali-t-06748432"]},{"@type":"ProfilePage","@id":"https://pakfro.dev/","url":"https://pakfro.dev/","name":"Ali Tahir — Console Dossier","description":"Ali Tahir — software engineer building AI agents and the tools around them. Projects and career trajectory.","author":{"@id":"https://pakfro.dev/#person"},"mainEntity":{"@id":"https://pakfro.dev/#person"}}]}</script>
 
   <link href="/vendor/fonts/fonts.css" rel="stylesheet">
   <style>
@@ -107,7 +107,7 @@
       .cd-status .clock .lo { color: var(--accent-ink); }
 
       .cd-rule { height: 0; border-top: 1px solid var(--rule-2); margin: 0; }
-      .cd[data-frame="stamp"] .cd-rule.thick { border-top: 4px double var(--paper-3); }
+      .cd[data-frame="stamp"] .cd-rule.thick { border-top: 4px double var(--rule-3); }
 
       .cd-nav { padding: 16px 0; display: flex; gap: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--paper-3); border-bottom: 1px solid var(--rule-2); flex-wrap: wrap; row-gap: 8px; }
       .cd-nav .lbl { padding-right: 16px; border-right: 1px solid var(--rule-2); margin-right: 16px; }
@@ -126,6 +126,16 @@
       .cd-operator .stmt .a { color: var(--accent-ink); }
       .cd-operator .stmt.sub { font-size: calc(15px * var(--prose-scale)); line-height: 1.9; color: var(--paper-3); }
       .cd-operator .open { color: var(--accent-ink); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; }
+
+      /* home opening — tighter than the detail hero so the intro, the proof and the contact
+         link all land on the first screen, down to 375x667 */
+      .cd-operator.opening { padding: 64px 0 0; }
+      .cd-operator.opening .k { margin-bottom: 20px; }
+      .cd-operator.opening .id { margin-bottom: 16px; line-height: 1.3; }
+      .cd-operator.opening .stmt { line-height: 1.5; max-width: 34ch; margin-bottom: 20px; }
+      .cd-operator.opening .stmt.sub { font-size: calc(15px * var(--prose-scale)); line-height: 1.7; max-width: 58ch; margin-bottom: 0; color: var(--paper-2); }
+      .cd-operator.opening .stmt a { color: var(--accent-ink); text-underline-offset: 3px; }
+      .cd-operator.opening .cd-cta { margin-top: 32px; max-width: 480px; }
 
       /* section band */
       .cd-band { margin-top: var(--sp-section); display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; padding: 0 0 4px; color: var(--paper); }
@@ -171,7 +181,7 @@
       /* projects — 2×2 card grid */
       .cd-ch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule-2); border: 1px solid var(--rule-2); }
       .cd-ch { display: flex; flex-direction: column; background: var(--bg); }
-      .cd-ch-art { height: 180px; background: var(--bg-2); display: flex; align-items: center; justify-content: center; color: var(--paper-4); font-size: 22px; overflow: hidden; }
+      .cd-ch-art { height: 180px; background: var(--bg-2); display: flex; align-items: center; justify-content: center; color: var(--paper-3); font-size: 22px; overflow: hidden; }
       .cd-ch-art img { width: 100%; height: 100%; object-fit: contain; padding: 18px; box-sizing: border-box; }
       .cd-ch-body { padding: 24px 28px 28px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
       .cd-ch .id { color: var(--accent-ink); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
@@ -209,7 +219,7 @@
 
       /* foot */
       .cd-foot { margin-top: var(--sp-section); padding: 26px 0 96px; border-top: 1px solid var(--rule-2); display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: baseline; color: var(--paper-3); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; }
-      .cd[data-frame="stamp"] .cd-foot { border-top: 4px double var(--paper-3); }
+      .cd[data-frame="stamp"] .cd-foot { border-top: 4px double var(--rule-3); }
       .cd-foot .left { color: var(--accent-ink); }
       .cd-foot .links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
       .cd-foot .links a { color: var(--paper-2); text-decoration: none; }
@@ -351,6 +361,13 @@
         .cd-operator { padding: 88px 0 64px; }
         .cd-operator .stmt { font-size: calc(19px * var(--prose-scale)); }
         .cd-cta { flex-direction: column; }
+        .cd-operator.opening { padding-top: 24px; }
+        .cd-operator.opening .k { margin-bottom: 10px; letter-spacing: .18em; }
+        .cd-operator.opening .id { margin-bottom: 8px; }
+        .cd-operator.opening .stmt { font-size: calc(17px * var(--prose-scale)); line-height: 1.4; margin-bottom: 12px; }
+        .cd-operator.opening .stmt.sub { font-size: calc(13px * var(--prose-scale)); line-height: 1.5; }
+        .cd-operator.opening .cd-cta { flex-direction: row; gap: 10px; margin-top: 18px; }
+        .cd-operator.opening .cd-cta a { padding: 14px 12px; letter-spacing: .1em; }
         .cd-params { grid-template-columns: 1fr; column-gap: 0; }
         .cd-steps .step, .cd-log .entry { grid-template-columns: 1fr; gap: 12px; }
         .cd-intro h1 { font-size: 32px; }
@@ -361,7 +378,7 @@
         .cd-figure.right { float: none; width: 100%; margin-left: 0; }
         .cd-contact a, .cd-contact .row { grid-template-columns: 1fr; gap: 6px; }
       }
-    </style><div class="cd" data-frame="stamp" data-space="lounge" style="--bg:#08080a;--bg-2:#0d0d10;--paper:#d8d4cb;--paper-2:#9a958a;--paper-3:#5b574f;--paper-4:#2c2a26;--rule:#1a1a1e;--rule-2:#232227;--accent:#a32733;--accent-deep:#5b1820;--accent-ink:#c34050;--glow:0.55"><div class="cd-wrap"><div class="cd-status"><div class="station">GROUND STATION <span class="a">/</span> ALI TAHIR</div><div></div><div class="stamp clock"><div><span class="z">UTC</span><span class="v">--:--:--</span></div><div><span class="z lo">LOCAL</span><span class="v">--:--:--</span></div></div></div><div class="cd-rule thick"></div><nav class="cd-nav"><span class="lbl">CHANNELS</span><a class="cur" href="/">Index</a><a class="" href="/projects/">Projects</a><a class="" href="/trajectory/">Trajectory</a><a class="" href="/about/">About</a><a class="" href="/hire/">Hit me up</a></nav><section class="cd-operator"><div class="k" data-reveal="true">— Operator</div><h1 class="id" data-reveal="true">Hi, I&#x27;m Ali</h1><p class="stmt" data-reveal="true">I&#x27;m a research nerd who likes to <strong>make stuff.</strong></p><p class="stmt sub" data-reveal="true">Five years shipping production software — the last two with LLMs in the loop.</p></section><div class="cd-band" data-reveal="true"><span class="a">CHANNELS</span><span class="ln"></span><span class="end">04 routed</span></div><article class="cd-chan" data-reveal="true"><div class="id">CH-01<span class="of">builds · routed</span></div><div><h3><a href="/projects/">Projects</a></h3><p>Here&#x27;s some stuff I&#x27;ve made: a learning platform with three AI agents behind strict output contracts, the agent tooling I use daily, and a few hardware detours.</p><p class="stack"><span><a href="/projects/" style="color:var(--accent-ink);text-decoration:none">open →</a></span></p></div><div class="right"><div class="badge">BUILDS</div></div></article><article class="cd-chan" data-reveal="true"><div class="id">CH-02<span class="of">record · stable</span></div><div><h3><a href="/trajectory/">Trajectory</a></h3><p>What I can do and where I did it — enterprise SSO at scale, then the shift to building with LLMs.</p><p class="stack"><span><a href="/trajectory/" style="color:var(--accent-ink);text-decoration:none">open →</a></span></p></div><div class="right"><div class="badge">RECORD</div></div></article><article class="cd-chan" data-reveal="true"><div class="id">CH-03<span class="of">personal · stable</span></div><div><h3><a href="/about/">About</a></h3><p>How a psychology researcher ended up shipping production software, and what carried over.</p><p class="stack"><span><a href="/about/" style="color:var(--accent-ink);text-decoration:none">open →</a></span></p></div><div class="right"><div class="badge">PERSONAL</div></div></article><article class="cd-chan" data-reveal="true"><div class="id">CH-04<span class="of">contact · open</span></div><div><h3><a href="/hire/">Hit me up</a></h3><p>The work I want to do next — AI at the intersection of human behavior — and how to reach me.</p><p class="stack"><span><a href="/hire/" style="color:var(--accent-ink);text-decoration:none">open →</a></span></p></div><div class="right"><div class="badge">CONTACT</div></div></article><div class="cd-foot"><div class="left">— END OF FEED</div><div class="links"><a href="mailto:ali@pakfro.dev">ali@pakfro.dev</a><a href="https://github.com/alitahir6001" target="_blank" rel="noopener noreferrer">github</a><a href="https://linkedin.com/in/ali-t-06748432" target="_blank" rel="noopener noreferrer">linkedin</a></div><div class="right">ACK · 07</div></div></div></div></div>
+    </style><div class="cd" data-frame="stamp" data-space="lounge" style="--bg:#08080a;--bg-2:#0d0d10;--paper:#d8d4cb;--paper-2:#b0aa9e;--paper-3:#8a857b;--paper-4:#2c2a26;--rule:#1a1a1e;--rule-2:#232227;--rule-3:#5b574f;--accent:#a32733;--accent-deep:#5b1820;--accent-ink:#d65a69;--glow:0.55"><div class="cd-wrap"><div class="cd-status"><div class="station">GROUND STATION <span class="a">/</span> ALI TAHIR</div><div></div><div class="stamp clock"><div><span class="z">UTC</span><span class="v">--:--:--</span></div><div><span class="z lo">LOCAL</span><span class="v">--:--:--</span></div></div></div><div class="cd-rule thick"></div><nav class="cd-nav"><span class="lbl">CHANNELS</span><a class="cur" href="/">Index</a><a class="" href="/projects/">Projects</a><a class="" href="/trajectory/">Trajectory</a><a class="" href="/about/">About</a><a class="" href="/hire/">Hit me up</a></nav><section class="cd-operator opening"><div class="k" data-reveal="true">— Software engineer · 5 years</div><h1 class="id" data-reveal="true">Hi, I&#x27;m Ali</h1><p class="stmt" data-reveal="true">I&#x27;m a research nerd who likes to make stuff. Lately that&#x27;s <strong>AI agents and the tools around them.</strong></p><p class="stmt sub" data-reveal="true">I&#x27;m a Systems Developer at IDEA, where I co-built an <a href="/trajectory/">MCP server</a> that two dev teams use. Before that, I worked on GE&#x27;s single sign-on for 80,000+ people. On my own time I&#x27;m building <a href="/pocket-professor/">Pocket Professor</a>, a learning platform with three AI agents, now an invite-only pilot.</p><div class="cd-cta" data-reveal="true"><a class="primary" href="mailto:ali@pakfro.dev"><span>Email me</span><span class="ar">→</span></a><a href="/projects/"><span>Projects</span><span class="ar">→</span></a></div></section><div class="cd-band" data-reveal="true"><span class="a">CHANNELS</span><span class="ln"></span><span class="end">04 routed</span></div><article class="cd-chan" data-reveal="true"><div class="id">CH-01<span class="of">builds · routed</span></div><div><h3><a href="/projects/">Projects</a></h3><p>Here&#x27;s some stuff I&#x27;ve made: a learning platform with three AI agents behind strict output contracts, the agent tooling I use daily, and a few hardware detours.</p><p class="stack"><span><a href="/projects/" style="color:var(--accent-ink);text-decoration:none">open →</a></span></p></div><div class="right"><div class="badge">BUILDS</div></div></article><article class="cd-chan" data-reveal="true"><div class="id">CH-02<span class="of">record · stable</span></div><div><h3><a href="/trajectory/">Trajectory</a></h3><p>What I can do and where I did it — enterprise SSO at scale, then the shift to building with LLMs.</p><p class="stack"><span><a href="/trajectory/" style="color:var(--accent-ink);text-decoration:none">open →</a></span></p></div><div class="right"><div class="badge">RECORD</div></div></article><article class="cd-chan" data-reveal="true"><div class="id">CH-03<span class="of">personal · stable</span></div><div><h3><a href="/about/">About</a></h3><p>How a psychology researcher ended up shipping production software, and what carried over.</p><p class="stack"><span><a href="/about/" style="color:var(--accent-ink);text-decoration:none">open →</a></span></p></div><div class="right"><div class="badge">PERSONAL</div></div></article><article class="cd-chan" data-reveal="true"><div class="id">CH-04<span class="of">contact · open</span></div><div><h3><a href="/hire/">Hit me up</a></h3><p>The work I want to do next — AI at the intersection of human behavior — and how to reach me.</p><p class="stack"><span><a href="/hire/" style="color:var(--accent-ink);text-decoration:none">open →</a></span></p></div><div class="right"><div class="badge">CONTACT</div></div></article><div class="cd-foot"><div class="left">— END OF FEED</div><div class="links"><a href="mailto:ali@pakfro.dev">ali@pakfro.dev</a><a href="https://github.com/alitahir6001" target="_blank" rel="noopener noreferrer">github</a><a href="https://linkedin.com/in/ali-t-06748432" target="_blank" rel="noopener noreferrer">linkedin</a></div><div class="right">ACK · 07</div></div></div></div></div>
   <!-- Compiled output of the cd-*.jsx files. Load order is load-bearing:
        tweaks-panel + cd-theme define globals the pages use; cd-app renders last. -->
   <script src="/build/tweaks-panel.js"></script>

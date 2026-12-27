@@ -28,7 +28,7 @@ const ROUTES = [
   {
     path: '/', Page: Home,
     title: 'Ali Tahir — Console Dossier',
-    description: 'Ali Tahir — software engineer. Projects and career trajectory, filed as a console dossier.',
+    description: 'Ali Tahir — software engineer building AI agents and the tools around them. Projects and career trajectory.',
   },
   {
     path: '/pocket-professor/', Page: Detail,
