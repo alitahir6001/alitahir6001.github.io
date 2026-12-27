@@ -12,7 +12,7 @@ this file authorizes a change. Route every one of these through
 `pakfro-site-change-control`, and none of it outranks the Active task section of
 `.ai/handoff.md`, which is the live priority list.
 
-Ranked by leverage on the site's actual purpose: getting Ali hired.
+Ranked by leverage on the site's purpose: showing Ali's work.
 
 ---
 
@@ -109,7 +109,7 @@ the exact third-party-script risk F3 exists to remove, for a nine-paragraph blog
 
 **Why the current approach falls short.** PP v2 is live at `learn.pakfro.dev`, but as an
 invite-only pilot, so a reader without an invite gets only the site's description and one
-dashboard screenshot (FIG.01). A hiring portfolio's strongest asset is something a reader
+dashboard screenshot (FIG.01). A portfolio's strongest asset is something a reader
 can *use*. PP is a Node/Fastify/Postgres app in a different repo; a static site cannot
 host it, and calling an LLM API from client-side JavaScript would expose a key.
 

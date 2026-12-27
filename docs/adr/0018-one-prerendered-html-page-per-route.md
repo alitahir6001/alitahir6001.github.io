@@ -5,7 +5,7 @@ date: 2026-12-24
 # Give each page its own URL and prerender it to a committed HTML file
 
 ## Context and Problem Statement
-With hash routes ([ADR-0004](0004-hash-routing-by-substring-match.md)) search engines and link previews saw one page, `/`, whose HTML had no text in it. A hiring portfolio needs each page to be findable. The host still serves files as committed and cannot rewrite paths ([ADR-0001](0001-host-on-github-pages-at-pakfro-dev.md)).
+With hash routes ([ADR-0004](0004-hash-routing-by-substring-match.md)) search engines and link previews saw one page, `/`, whose HTML had no text in it. A portfolio needs each page to be findable. The host still serves files as committed and cannot rewrite paths ([ADR-0001](0001-host-on-github-pages-at-pakfro-dev.md)).
 
 ## Considered Options
 * Keep hash routes, with only the root indexable

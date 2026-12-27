@@ -28,7 +28,7 @@ const ENTRIES = [
   'cd-fieldnotes',
   'cd-trajectory',
   'cd-about',
-  'cd-hire',
+  'cd-contact',
   'cd-app',
 ];
 

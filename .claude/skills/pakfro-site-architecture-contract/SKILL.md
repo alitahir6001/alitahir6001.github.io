@@ -21,7 +21,7 @@ _template.html  (the build fills it in once per page → index.html, <page>/inde
   │          production UMD, all self-hosted in vendor/  →  global React / ReactDOM
   └─ <body>: <div id="root"> + ten plain <script> tags, in a LOAD-BEARING ORDER:
        tweaks-panel → cd-theme → cd-home → cd-detail → cd-projects →
-       cd-fieldnotes → cd-trajectory → cd-about → cd-hire → cd-app  (LAST)
+       cd-fieldnotes → cd-trajectory → cd-about → cd-contact → cd-app  (LAST)
 ```
 
 Each `build/*.js` is the esbuild-transpiled, minified output of the matching `*.jsx` at

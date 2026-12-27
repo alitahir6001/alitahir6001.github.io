@@ -57,7 +57,7 @@ done
 
 echo
 echo "== useReveal called by every page component =="
-for f in cd-home cd-detail cd-projects cd-fieldnotes cd-trajectory cd-about cd-hire; do
+for f in cd-home cd-detail cd-projects cd-fieldnotes cd-trajectory cd-about cd-contact; do
   grep -q "useReveal(" "$f.jsx" || { echo "  MISSING  $f.jsx never calls useReveal() — data-reveal content will stay invisible"; fail=1; }
 done
 echo "  (checked 7 page files)"

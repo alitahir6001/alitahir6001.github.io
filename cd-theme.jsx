@@ -343,7 +343,7 @@ function GlobalStyle() {
       .cd-post .right .badge { display: inline-block; padding: 4px 12px; border: 1px solid var(--rule-2); margin-top: 12px; color: var(--paper-2); }
       .cd-post .right .badge.draft { color: var(--accent-ink); border-color: var(--accent-ink); }
 
-      /* ---- contact rows (hire) ---- */
+      /* ---- contact rows ---- */
       .cd-contact { margin-top: var(--sp-band); }
       .cd-contact a, .cd-contact .row { display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--paper); }
       .cd-contact .row:first-child, .cd-contact a:first-child { border-top: 1px solid var(--rule); }
@@ -398,7 +398,7 @@ const CD_NAV = [
   { key: 'notes', label: 'Field Notes', href: '/field-notes/', gated: !SHOW_FIELD_NOTES },
   { key: 'trajectory', label: 'Trajectory', href: '/trajectory/' },
   { key: 'about', label: 'About', href: '/about/' },
-  { key: 'hire', label: 'Hit me up', href: '/hire/' },
+  { key: 'contact', label: 'Hit me up', href: '/contact/' },
 ].filter((n) => !n.gated);
 
 // Live clock — UTC on top, the viewer's local time (with timezone) right below.

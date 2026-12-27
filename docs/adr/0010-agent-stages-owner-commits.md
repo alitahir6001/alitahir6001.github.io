@@ -17,7 +17,7 @@ Chosen option: "Agent stages only; the owner reviews the staged diff and commits
 An agent edits, runs `npm run build`, runs `git add`, and stops. No commit, push, force-push, `reset --hard` or `tag -f`, unless the owner explicitly asks for that commit, push, or pull request (`CLAUDE.md` gotcha 3).
 
 ### Consequences
-* Good, because every change to a public hiring portfolio passes the owner's review before it goes live.
+* Good, because every change to a public portfolio passes the owner's review before it goes live.
 * Good, because the destructive force-push launch path is gone.
 * Bad, because every change waits on a manual commit step.
 

@@ -58,7 +58,7 @@ python3 -m http.server 8000
 Then open `http://localhost:8000/`. `file://` does not work (asset paths are absolute).
 `localhost` automatically reveals the Tweaks panel.
 
-Routes to smoke-test: `/`, `/projects/`, `/trajectory/`, `/about/`, `/hire/`,
+Routes to smoke-test: `/`, `/projects/`, `/trajectory/`, `/about/`, `/contact/`,
 `/pocket-professor/`, plus one old link (`/#/projects` must land on `/projects/`). Check one
 page with JavaScript off: its text must show.
 

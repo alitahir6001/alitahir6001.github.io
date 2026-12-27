@@ -1,6 +1,6 @@
 # pakfro.dev
 
-My personal site and hiring portfolio — a single-page React app themed as a retro
+My personal site and portfolio — a single-page React app themed as a retro
 "Console Dossier". Live at **[pakfro.dev](https://pakfro.dev)**, served by GitHub Pages
 straight from `main`.
 

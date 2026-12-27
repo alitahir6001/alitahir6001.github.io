@@ -5,7 +5,7 @@ description: How to write and source content for the pakfro.dev Console Dossier 
 
 # Console Dossier — content reference
 
-The domain here is not React. It is **an honest hiring portfolio dressed as a retro
+The domain here is not React. It is **an honest portfolio dressed as a retro
 console dossier**. This skill covers where content lives, its exact shapes, the house
 voice, and the sourcing bar. Everything here assumes you have read
 `pakfro-site-change-control` — the honesty rule and the Pocket Professor claims gate are
@@ -38,7 +38,7 @@ component that renders it.**
 | `/trajectory/` | `cd-trajectory.jsx` | `TRAJ_ROLES` + `TRAJ_SKILLS` arrays |
 | `/pocket-professor/` | `cd-detail.jsx` | Inline JSX. Live copy; PP claims have their own row in the sourcing table below. |
 | `/about/` | `cd-about.jsx` | Inline JSX + two `images/` figures |
-| `/hire/` | `cd-hire.jsx` | Inline JSX prose |
+| `/contact/` | `cd-contact.jsx` | Inline JSX prose |
 | Page titles, search descriptions | `cd-app.jsx` → `ROUTES` | `{ path, Page, title, description }` — titles and descriptions must be unique, and sourced like any other copy |
 | Structured data about Ali | `prerender.mjs` → `PERSON` | schema.org Person; only facts the site already states |
 | Nav labels | `cd-theme.jsx` → `CD_NAV` | `{ key, label, href }` |
@@ -132,7 +132,7 @@ goal.
   user", "(working knowledge)", "not yet verified on real hardware". Keep those hedges — do not upgrade them.
 - Console vocabulary in chrome and labels, plain English in body copy. Don't jargon-up
   the prose; a previous pass explicitly *de*-jargoned the blog copy.
-- No compensation talk on `/hire/` (deliberate).
+- No compensation talk on `/contact/` (deliberate).
 - Field Notes posts keep Ali's voice verbatim — fix typos only. "Old is Gold" is
   colloquial on purpose.
 - Footer "ACK" stamps (`DIR · 05`, `LOG · 02`) are decorative and intentional; leave them.

@@ -23,7 +23,8 @@ const SHOW_TWEAKS = (() => {
 })();
 
 // One entry per page. title + description go into that page's <head>, so keep every
-// title unique and every description true to the page's own copy.
+// title unique and every description true to the page's own copy. oldHash: the page's
+// name in old #/… links, where it differs from its path.
 const ROUTES = [
   {
     path: '/', Page: Home,
@@ -63,7 +64,7 @@ const ROUTES = [
     description: 'How Ali Tahir went from experimental psychology research to shipping production software, and the thinking behind Pocket Professor.',
   },
   {
-    path: '/hire/', Page: Hire,
+    path: '/contact/', Page: Contact, oldHash: 'hire',
     title: 'Contact — Ali Tahir',
     description: 'How to reach Ali Tahir, a software engineer in Richmond, Virginia: email, GitHub, and LinkedIn.',
   },
@@ -73,7 +74,7 @@ const ROUTES = [
 // world, so send each one to its page. Same substring match as the old router; the
 // order of ROUTES settles overlaps (a post before its list).
 function legacyPath(hash) {
-  const r = ROUTES.find((x) => x.path !== '/' && hash.indexOf(x.path.slice(1, -1)) !== -1);
+  const r = ROUTES.find((x) => x.path !== '/' && hash.indexOf(x.oldHash || x.path.slice(1, -1)) !== -1);
   return r ? r.path : null;
 }
 

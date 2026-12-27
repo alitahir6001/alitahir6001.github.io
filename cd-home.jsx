@@ -25,8 +25,8 @@ const HOME_CHANNELS = [
     badge: 'PERSONAL',
   },
   {
-    href: '/hire/', label: 'Hit me up', of: 'contact · open',
-    blurb: "The work I want to do next — AI at the intersection of human behavior — and how to reach me.",
+    href: '/contact/', label: 'Hit me up', of: 'contact · direct',
+    blurb: "The thread I keep following — AI at the intersection of human behavior — and how to reach me.",
     badge: 'CONTACT',
   },
 ].filter((c) => !c.gated);
